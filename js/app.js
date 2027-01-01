@@ -278,13 +278,16 @@ function renderHead() {
   const uniq = state.inv?.owned.size ?? 0;
   const all = state.db.cards.filter(c => !c.variant).length;
   $('#headStat').innerHTML = total
-    ? `<b>${total}</b> Karten · <b>${uniq}</b> verschiedene · <b>${pct(uniq, all)}%</b> der Datenbank`
+    ? `<b>${total}</b> Karten<span class="long"> · <b>${uniq}</b> verschiedene · <b>${pct(uniq, all)}%</b> der Datenbank</span>`
     : 'Keine Sammlung geladen';
 }
 
 /* ----------------------------------------------------------------- Views */
 function render() {
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === state.view));
+  document.querySelectorAll('#nav button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === state.view));
+  // „Mehr“ (Handy): leuchtet, wenn eine der ausgelagerten Seiten offen ist
+  $('#navMore')?.classList.toggle('on', ['wunsch', 'regeln', 'teilen', 'import'].includes(state.view));
+  $('#moreSheet')?.classList.add('hidden');
   const v = $('#view');
   // Regeln brauchen keine Sammlung – die sollen auch ohne Import nachschlagbar sein.
   if (!state.entries.length && !['import', 'regeln'].includes(state.view)) { v.innerHTML = viewImport(true); return; }
@@ -339,22 +342,21 @@ function viewSammlung() {
 
   return `
     <h2>Meine Sammlung</h2>
-    <p class="sub">Zusammengefasst nach Kartenname – Foils, Alt-Arts und Nachdrucke zählen als dieselbe Karte.</p>
-    <div class="grid-stats">
-      ${kpi(total, 'Karten gesamt')}${kpi(state.inv.owned.size, 'verschiedene')}
-      ${kpi(foils, 'Foils')}${kpi(byType('legend'), 'Legenden')}
-      ${kpi(byType('unit'), 'Einheiten')}${kpi(byType('battlefield'), 'Schlachtfelder')}
+    <div class="chips" style="margin:6px 0 14px">
+      ${[[total, 'Karten'], [state.inv.owned.size, 'verschiedene'], [byType('legend'), 'Legenden'], [byType('unit'), 'Einheiten'],
+        [byType('spell'), 'Zauber'], [byType('battlefield'), 'Schlachtfelder'], [foils, 'Foils']]
+        .filter(([n]) => n).map(([n, l]) => `<span class="chip"><b>${n}</b> ${l}</span>`).join('')}
     </div>
-    <div class="card" style="margin-bottom:16px">
+    <div class="card filters" style="margin-bottom:12px">
       <div class="row">
-        <input type="search" id="fq" placeholder="Name oder Kartentext suchen…" value="${esc(f.q)}" style="flex:2;min-width:180px">
+        <input type="search" id="fq" placeholder="🔍 Name oder Kartentext…" value="${esc(f.q)}" style="flex:2;min-width:180px">
         ${sel('fset', 'Alle Sets', state.db.sets, f.set)}
         ${sel('fdomain', 'Alle Domains', DOMAINS, f.domain)}
         ${sel('ftype', 'Alle Typen', ['legend', 'unit', 'spell', 'gear', 'battlefield', 'rune'], f.type)}
         ${sel('frarity', 'Alle Seltenheiten', ['common', 'uncommon', 'rare', 'epic', 'legendary'], f.rarity)}
       </div>
     </div>
-    <p class="sub">${hit.length} Karten</p>
+    <p class="sub" style="margin-bottom:10px">${hit.length} Karten · Foils, Alt-Arts und Nachdrucke zählen als dieselbe Karte</p>
     <div class="cards">${hit.map(o => tile(o.card, o.qty)).join('')}</div>`;
 }
 
@@ -711,14 +713,11 @@ function viewDecks() {
   return `
     ${deckModeBar()}
     <h2>Deine besten Decks</h2>
-    <p class="sub"><b>Ausschließlich aus Karten, die du besitzt</b> – nichts muss nachgekauft werden. Turnierlisten dienen als
-       Vorbild; fehlt dir eine Turnierkarte, nimmt das Deck eine eigene Karte mit ähnlicher Rolle.</p>
-    <div class="card" style="margin-bottom:14px">
+    <p class="sub">Nur aus Karten, die du besitzt – nach Turnierlisten als Vorbild gebaut.</p>
+    <div class="card filters" style="margin-bottom:14px;padding:12px">
       <div class="row">
-        <label style="flex:1;min-width:160px;font-size:12px;color:var(--dim)">Filter
-          <select id="deckFilter">${opts(DECK_FILTERS, v.filter)}</select></label>
-        <label style="flex:1;min-width:160px;font-size:12px;color:var(--dim)">Sortieren nach
-          <select id="deckSort">${opts(DECK_SORTS, v.sort)}</select></label>
+        <select id="deckFilter" aria-label="Filter">${opts(DECK_FILTERS, v.filter)}</select>
+        <select id="deckSort" aria-label="Sortieren">${opts(DECK_SORTS, v.sort)}</select>
       </div>
       <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--dim)">
         <input type="checkbox" id="deckBeginner" style="width:auto;flex:none;margin-top:2px" ${v.beginner ? 'checked' : ''}>
@@ -735,30 +734,27 @@ function viewDecks() {
     </div>
     ${state.importSkipped?.length ? `<div class="notice" style="margin-bottom:12px"><b>${state.importSkipped.length} eigene Liste(n) nicht in der Deckliste:</b>
       ${state.importSkipped.map(x => `„${esc(x.m.name)}“ (${esc(x.why)})`).join(', ')}. Im Tab „Meta-Decks“ die Legende auswählen, dann erscheint sie hier.</div>` : ''}
-    <p class="sub">${shown.length} von ${list.length} Decks</p>
+    <p class="sub" style="margin-bottom:10px">${shown.length} von ${list.length} Decks</p>
     <div class="decklist">${shown.map(({ d, i }) => `
-      <button class="deckcard" data-deck="${i}" ${i === best ? 'style="border-color:var(--accent)"' : ''}>
-        ${i === best ? '<div class="m" style="color:var(--accent);font-weight:700;margin-bottom:6px">★ Dein stärkstes Deck</div>' : ''}
+      <button class="deckcard${i === best ? ' best' : ''}" data-deck="${i}">
+        ${i === best ? '<div class="ribbon">★ Dein stärkstes Deck</div>' : ''}
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div><div class="t">${esc(d.imported ? d.imported.name : (d.champion ?? d.legend.name))}</div>
-            <div class="m">${d.imported ? esc(deckTitle(d)) + ' · ' : d.champion ? esc(d.legend.name) + ' · ' : ''}${dots(d.identity)} ${d.identity.join(' + ')}</div></div>
-          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
-            ${pinBadge(d)}
-            ${d.imported ? '<span class="badge imp">importiert</span>' : ''}
-            <span class="badge ${d.complete ? 'ok' : 'warn'}">${d.complete ? 'komplett' : d.imported ? `fehlen ${d.imported.missing}` : 'unvollständig'}</span>
-            ${tierBadge(d)}
-            ${diffBadge(d)}
-            ${d.metaRef ? `<span class="badge ${d.metaRef.coverage >= 0.75 ? 'ok' : d.metaRef.coverage >= 0.5 ? 'warn' : 'bad'}">${d.metaRef.imported ? 'im Besitz' : d.metaRef.community ? 'Community-Liste' : 'Turnierliste'} ${pct(d.metaRef.coverage, 1)}%</span>`
-              : '<span class="badge bad">ohne Vorbild-Liste</span>'}
-          </div>
+            <div class="m">${d.imported ? esc(deckTitle(d)) + ' · ' : d.champion ? esc(d.legend.name) + ' · ' : ''}${dots(d.identity)}</div></div>
+          <div class="score" title="Bewertung"><b>${num(d.rating)}</b><small>Bewertung</small></div>
         </div>
-        <div class="m" style="margin-top:10px">
-          Bewertung <b style="color:var(--accent)">${num(d.rating)}</b> · Stärke ${num(d.score)}
-          ${d.metaRef && !d.imported ? ` · Besitz ${pct(d.metaRef.owned, 1)}%` : ''}
-          ${comFit(d) != null ? ` · Community ${pct(comFit(d), 1)}%` : ''} ·
-          Ø ${d.avgEnergy} Energie · ${d.counts.main}/40
+        <div class="badges">
+          ${pinBadge(d)}
+          ${tierBadge(d)}
+          ${d.imported ? '<span class="badge imp">importiert</span>' : ''}
+          <span class="badge ${d.complete ? 'ok' : 'warn'}">${d.complete ? 'komplett' : d.imported ? `fehlen ${d.imported.missing}` : 'unvollständig'}</span>
+          ${diffBadge(d)}
         </div>
-        <div class="bar-track"><div class="bar-fill ${d.metaRef ? (d.metaRef.coverage >= 0.75 ? '' : 'warn') : 'bad'}" style="width:${d.metaRef ? pct(d.metaRef.coverage, 1) : 100}%"></div></div>
+        <div class="bar-row">
+          <div class="bar-track"><div class="bar-fill ${d.metaRef ? (d.metaRef.coverage >= 0.75 ? '' : 'warn') : 'bad'}" style="width:${d.metaRef ? pct(d.metaRef.coverage, 1) : 100}%"></div></div>
+          <span>${d.metaRef ? `${pct(d.metaRef.coverage, 1)}% ${d.metaRef.imported ? 'im Besitz' : d.metaRef.community ? 'der Community-Liste' : 'der Turnierliste'}` : 'ohne Vorbild-Liste'}</span>
+        </div>
+        <div class="m" style="margin-top:6px">Stärke ${num(d.score)}${d.metaRef && !d.imported ? ` · Besitz ${pct(d.metaRef.owned, 1)}%` : ''}${comFit(d) != null ? ` · Community ${pct(comFit(d), 1)}%` : ''} · Ø ${d.avgEnergy} Energie</div>
       </button>`).join('') || '<div class="empty">Kein Deck passt zu diesem Filter.</div>'}</div>`;
 }
 
@@ -789,12 +785,18 @@ function viewDeckDetail(d) {
       <span class="sub" style="margin:0">${esc(deckTitle(d))}</span></div>`
       : d.listDeck ? `<div class="row" style="margin:-4px 0 10px;gap:8px"><span class="badge">${esc(d.listDeck.kind)}</span>
       <span class="sub" style="margin:0">${d.listDeck.group ? `${esc(d.listDeck.group)} · ${esc(d.listDeck.player)}` : `${esc(deckTitle(d))} · ${esc(d.listDeck.info)}`}</span></div>` : ''}
-    <p class="sub">${dots(d.identity)} ${d.identity.join(' + ')} · Bewertung ${(Math.round(d.rating * 10) / 10).toString().replace('.', ',')} (Stärke ${String(d.score).replace('.', ',')}) · Ø ${d.avgEnergy} Energie · ${d.imported ? 'deine hochgeladene Liste, unverändert' : d.listDeck ? 'die Liste, unverändert' : 'nur Karten aus deinem Bestand'}
+    <div class="chips" style="margin:8px 0 6px">
+      <span class="chip">${dots(d.identity)} ${d.identity.join(' + ')}</span>
+      <span class="chip acc"><b>${num(d.rating)}</b> Bewertung</span>
+      <span class="chip"><b>${num(d.score)}</b> Stärke</span>
+      <span class="chip">Ø <b>${d.avgEnergy}</b> Energie</span>
+      ${d.metaRef ? `<span class="chip ${(L ? d.metaRef.owned : d.metaRef.coverage) >= 0.9 ? 'ok' : (L ? d.metaRef.owned : d.metaRef.coverage) >= 0.6 ? 'warn' : 'bad'}"><b>${pct(L ? d.metaRef.owned : d.metaRef.coverage, 1)}%</b> ${L ? 'besitzt du' : 'der Turnierliste'}</span>` : ''}
+      ${tierOf(d) ? `<span class="chip acc" title="${esc(state.meta.tiers.source)}, Stand ${new Date(state.meta.tiers.date).toLocaleDateString('de-DE')}"><b>Tier ${tierOf(d)}</b>${tiersPreBan() ? ' (vor dem Bann)' : ''}</span>` : ''}
+    </div>
+    <p class="sub" style="margin-bottom:12px">${d.imported ? 'Deine hochgeladene Liste, unverändert' : d.listDeck ? 'Die Liste, unverändert' : 'Nur Karten aus deinem Bestand'}${tierOf(d) ? ` · Tier laut ${esc(state.meta.tiers.source)}` : ''}
       ${d.complete || L ? '' : ` · es fehlen ${d.missingSlots.main} Hauptdeck-, ${d.missingSlots.runes} Runen- und ${d.missingSlots.battlefields} Schlachtfeldkarten`}
       ${L && d.counts.main !== 40 ? ` · <b>die Liste hat ${d.counts.main} statt 40 Hauptdeck-Karten</b>` : ''}
-      ${d.hasChampion ? '' : L ? ` · <b>keine Champion-Einheit von ${esc(d.champion)} in der Liste</b> (Pflicht)` : ` · <b>keine Champion-Einheit von ${esc(d.champion)} im Bestand</b> (Pflicht)`}
-      ${d.metaRef ? (L ? ` · du besitzt ${pct(d.metaRef.owned, 1)}% der Liste` : ` · setzt ${pct(d.metaRef.coverage, 1)}% der Turnierliste um`) : ''}
-      ${tierOf(d) ? ` · <b>Tier ${tierOf(d)}</b> laut ${esc(state.meta.tiers.source)} (Stand ${new Date(state.meta.tiers.date).toLocaleDateString('de-DE')}${tiersPreBan() ? `, <b>vor der Bannwelle vom ${banDate()}</b> – Einstufung kann sich ändern` : ''})` : ''}</p>
+      ${d.hasChampion ? '' : L ? ` · <b>keine Champion-Einheit von ${esc(d.champion)} in der Liste</b> (Pflicht)` : ` · <b>keine Champion-Einheit von ${esc(d.champion)} im Bestand</b> (Pflicht)`}</p>
       ${d.listDeck?.banned?.length ? `<div class="notice" style="margin:8px 0"><b>⛔ Ab ${banDate()} gebannt:</b> ${esc(d.listDeck.banned.join(', '))}.
         Für Turniere ab dann musst du sie ersetzen – „Mit deiner Sammlung nachbauen“ und „Baue ich“ tauschen sie schon aus.</div>` : ''}
 
@@ -1080,8 +1082,7 @@ function viewMeine() {
 
   return `
     <h2>Meine Decks</h2>
-    <p class="sub">Decks, die du gerade spielst oder baust. Gespeichert ist jeweils die Liste vom Zeitpunkt des Anpinnens –
-      sie ändert sich nicht von selbst.</p>
+    <p class="sub">Was du gerade spielst oder baust – gespeichert so, wie es beim Anpinnen war.</p>
     <div class="decklist">${list.map(p => {
       const n = p.main.reduce((s, [, c]) => s + c, 0);
       const open = state.pinOpen === p.id;
@@ -1411,11 +1412,8 @@ function viewMeta() {
 
   return `
     <h2>Meta-Decks</h2>
-    <p class="sub">Eigene Turnierlisten hochladen: Deckliste von riftdecks.com, riftbound.gg, mobalytics, Piltover Archive,
-       TCG Arena oder aus einem Turnierbericht einfügen oder als Textdatei wählen. Die App zeigt, wie weit du davon
-       entfernt bist und welche Karten dir fehlen.
-       <b>Enthält die Liste eine Legende, fließt sie in den Deckbau ein</b> – und zwar bevorzugt: Deine hochgeladene
-       Liste wird zum Vorbild für diese Legende, vor den mitgelieferten Listen.</p>
+    <p class="sub">Eigene Listen (TCG Arena, Rift Atlas, riftbound.gg …) einfügen: Die App zeigt, was dir fehlt, und nimmt sie
+       als bevorzugtes Vorbild für den Deckbau dieser Legende.</p>
     <details class="fold"${saved.length && !state.metaNotice ? '' : ' open'}><summary>➕ Liste hochladen</summary><div class="fold-body">
     <div class="card" style="margin-bottom:6px">
       <p class="sub" style="margin:0 0 10px;font-size:12px">Erkannt werden u. a. „3 Defy“, „3x Defy“, „Defy x3“,
@@ -1694,6 +1692,8 @@ async function copy(text, btn) {
 }
 
 document.addEventListener('click', async e => {
+  // „Mehr“-Menü schließt bei Tipp daneben
+  if (!e.target.closest('#moreSheet, #navMore')) $('#moreSheet')?.classList.add('hidden');
   // Kartenbild: schließen per ×, Tipp daneben; öffnen per Tipp auf eine Karte
   if (document.getElementById('cardModal')) {
     if (e.target.id === 'cardClose' || e.target.id === 'cardModal') return closeCard();
@@ -1716,6 +1716,13 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button, [data-card]');
   if (!t) return;
 
+  if (t.id === 'navMore') {
+    const sh = $('#moreSheet');
+    sh.innerHTML = [...document.querySelectorAll('#nav button.more')].map(b =>
+      `<button data-view="${b.dataset.view}" class="${b.dataset.view === state.view ? 'on' : ''}">${b.innerHTML}</button>`).join('');
+    sh.classList.toggle('hidden');
+    return;
+  }
   if (t.dataset.view) { state.view = t.dataset.view; state.deckIdx = null; state.openList = null; state.metaNotice = null; return render(); }
   if (t.dataset.openlist) { state.openList = t.dataset.openlist; window.scrollTo(0, 0); return render(); }
   if (t.dataset.deckmode) { state.deckMode = t.dataset.deckmode; state.openList = null; state.deckIdx = null; return render(); }

@@ -19,15 +19,17 @@
     <div class="stat" id="headStat"></div>
   </div>
   <nav id="nav">
-    <button data-view="sammlung" class="on">Sammlung</button>
-    <button data-view="decks">Decks</button>
-    <button data-view="meine">Meine Decks</button>
-    <button data-view="meta">Meta-Decks</button>
-    <button data-view="wunsch">Wunschliste</button>
-    <button data-view="regeln">Regeln</button>
-    <button data-view="teilen">Teilen</button>
-    <button data-view="import">Import</button>
+    <button data-view="sammlung" class="on"><i>🗂️</i><span>Sammlung</span></button>
+    <button data-view="decks"><i>🃏</i><span>Decks</span></button>
+    <button data-view="meine"><i>📌</i><span>Meine Decks</span></button>
+    <button data-view="meta"><i>🏆</i><span>Meta</span></button>
+    <button data-view="wunsch" class="more"><i>🛒</i><span>Wunschliste</span></button>
+    <button data-view="regeln" class="more"><i>📖</i><span>Regeln</span></button>
+    <button data-view="teilen" class="more"><i>🔗</i><span>Teilen</span></button>
+    <button data-view="import" class="more"><i>⬆️</i><span>Import</span></button>
+    <button id="navMore" class="more-btn"><i>☰</i><span>Mehr</span></button>
   </nav>
+  <div id="moreSheet" class="hidden"></div>
 </header>
 <main id="view"><div class="empty">Lade Kartendaten…</div></main>
 <script type="module" src="js/app.js"></script>
