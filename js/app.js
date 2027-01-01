@@ -24,6 +24,8 @@ const cv = c => (c ? ` data-cardview="${esc((c.fullName ?? c.name).toLowerCase()
 // verschiedene Spielkarten und ist als Beschriftung unbrauchbar.
 const cname = c => c.fullName ?? c.name;
 const dots = ds => (ds ?? []).map(d => `<span class="dom ${d}" title="${d}"></span>`).join('');
+/** Farbleiste einer Deck-Karte in den Domain-Farben (CSS-Variablen für .dk). */
+const domVars = ids => { const d = (ids ?? []).filter(x => x && x !== 'colorless'); return d.length ? `--d1:var(--${d[0]});--d2:var(--${d[1] ?? d[0]});` : ''; };
 
 // Domain als lesbares Wort, nicht nur als Farbpunkt: zwei Karten desselben
 // Champions koennen in verschiedenen Domains liegen und voellig
@@ -298,6 +300,40 @@ function render() {
   window.scrollTo({ top: 0 });
 }
 
+/**
+ * Startkarte der Sammlung: Kartenzahl, Verteilung nach Domain (in den Riftbound-Farben)
+ * und der direkte Weg zum stärksten Deck und zu den Favoriten.
+ */
+function collectionHero(owned, total) {
+  const per = {};
+  for (const o of owned) for (const d of (o.card.domains ?? []).filter(x => x !== 'colorless')) per[d] = (per[d] ?? 0) + o.qty;
+  const sum = Object.values(per).reduce((a, b) => a + b, 0) || 1;
+  const order = ['fury', 'calm', 'mind', 'body', 'chaos', 'order'];
+  const NAME = { fury: 'Fury', calm: 'Calm', mind: 'Mind', body: 'Body', chaos: 'Chaos', order: 'Order' };
+  const best = state.decks?.find(d => d.complete) ?? state.decks?.[0];
+  // Decks werden erst bei Bedarf berechnet: nachladen und nur die Startkarte austauschen
+  if (!state.decks) setTimeout(() => {
+    decks();
+    const el = document.querySelector('.hero');
+    if (el && state.view === 'sammlung') el.outerHTML = collectionHero(owned, total);
+  }, 60);
+  return `<section class="hero">
+    <div class="hero-top">
+      <div><h2 class="hero-k">Deine Sammlung</h2><div class="hero-n">${total}<small> Karten</small></div>
+        <div class="hero-s">${state.inv.owned.size} verschiedene · ${owned.filter(o => o.card.type === 'legend').length} Legenden</div></div>
+      <div class="hero-actions">
+        <button class="btn primary sm" data-view="decks">🃏 Decks</button>
+        <button class="btn sm" data-goto="favs">⭐ Favoriten</button>
+      </div>
+    </div>
+    <div class="dombar">${order.filter(d => per[d]).map(d => `<span class="${d}" style="flex:${per[d]}" title="${NAME[d]}: ${per[d]}"></span>`).join('')}</div>
+    <div class="domlegend">${order.filter(d => per[d]).map(d => `<span><i class="dom ${d}"></i>${NAME[d]} ${Math.round(per[d] / sum * 100)}%</span>`).join('')}</div>
+    ${best ? `<button class="hero-best dk" data-goto="best" style="${domVars(best.identity)}">
+      <span>★ Dein stärkstes Deck</span><b>${esc(best.champion ?? best.legend.name)} – ${esc(best.legend.name)}</b>
+      <em>${num(best.rating)}</em></button>` : ''}
+  </section>`;
+}
+
 /* --- Import --- */
 function viewImport(first = false) {
   const errs = state.parseErrors?.length
@@ -341,9 +377,9 @@ function viewSammlung() {
   const byType = t => owned.filter(o => o.card.type === t).length;
 
   return `
-    <h2>Meine Sammlung</h2>
-    <div class="chips" style="margin:6px 0 14px">
-      ${[[total, 'Karten'], [state.inv.owned.size, 'verschiedene'], [byType('legend'), 'Legenden'], [byType('unit'), 'Einheiten'],
+    ${collectionHero(owned, total)}
+    <div class="chips" style="margin:0 0 14px">
+      ${[[byType('unit'), 'Einheiten'],
         [byType('spell'), 'Zauber'], [byType('battlefield'), 'Schlachtfelder'], [foils, 'Foils']]
         .filter(([n]) => n).map(([n, l]) => `<span class="chip"><b>${n}</b> ${l}</span>`).join('')}
     </div>
@@ -612,7 +648,8 @@ function favCard(k) {
         ${t ? `<span class="badge tier t${t}">Tier ${t}</span>` : ''}
         ${owned ? '' : '<span class="badge bad">Legende fehlt dir</span>'}
       </div></div>`;
-  if (!open) return `<div class="deckcard" style="cursor:default">${headHtml}
+  const dv = domVars((L.domains ?? []));
+  if (!open) return `<div class="deckcard dk" style="cursor:default;${dv}">${headHtml}
     <div class="row" style="gap:6px;margin-top:10px"><button class="btn sm primary" data-favopen="${esc(k)}">Varianten ansehen</button>
       <button class="btn sm" data-fav="${esc(k)}">Entfernen</button></div></div>`;
   const C = v.consensus;
@@ -624,7 +661,7 @@ function favCard(k) {
   const core = v.main.filter(e => e.share >= 0.75), flex = v.main.filter(e => e.share < 0.75 && e.share >= 0.25);
   const rare = v.main.filter(e => e.share < 0.25);
   const sideCore = v.side.filter(e => e.share >= 0.4);
-  const varRow = d => `<button class="deckcard" data-openlist="${esc(d.listDeck.id)}" style="margin:0">
+  const varRow = d => `<button class="deckcard dk" data-openlist="${esc(d.listDeck.id)}" style="margin:0;${domVars(d.identity)}">
       <div class="row" style="justify-content:space-between;align-items:flex-start">
         <div><div class="t" style="font-size:15px">${d.listDeck.kind === 'Turnierliste' ? `${d.listDeck.placement < 99 ? d.listDeck.placement + '. ' : ''}${esc(d.listDeck.event)}` : esc(d.listDeck.kind)}</div>
           <div class="m">${esc([d.listDeck.player, d.listDeck.date].filter(Boolean).join(' · '))}</div>
@@ -636,10 +673,10 @@ function favCard(k) {
           ${d.listDeck.banned.length ? `<span class="badge bad">⛔ ${d.listDeck.banned.length} gebannt</span>` : ''}
         </div></div></button>`;
   const groups = ['Post-Bann', 'Community', 'Radiance', 'Vendetta'].map(e => [e, v.lists.filter(d => d.listDeck.era === e)]).filter(([, xs]) => xs.length);
-  return `<div class="deckcard" style="cursor:default">${headHtml}
+  return `<div class="deckcard dk" style="cursor:default;${dv}">${headHtml}
     <div class="row" style="gap:6px;margin:10px 0"><button class="btn sm" data-favopen="${esc(k)}">Zuklappen</button>
       <button class="btn sm" data-fav="${esc(k)}">Entfernen</button></div>
-    ${C ? `<button class="deckcard" data-openlist="${esc(C.listDeck.id)}" style="margin:0 0 10px;border-color:var(--accent)">
+    ${C ? `<button class="deckcard dk best" data-openlist="${esc(C.listDeck.id)}" style="margin:0 0 10px;${domVars(C.identity)}">
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div><div class="t" style="font-size:15px">💡 Vorschlag: Konsens-Liste</div>
             <div class="m">Die häufigsten Karten aus ${v.base.length} Listen (${esc(ERA_LABEL[v.base[0].listDeck.era] ?? '')}), 40 Karten${C.side?.length ? ` + Side Deck ${C.side.reduce((s, m) => s + m.count, 0)}` : ''}.
@@ -678,7 +715,7 @@ function viewEvents() {
       ${ds.filter(d => d.listDeck.banned.length).length} von ${ds.length} Listen enthalten Karten, die inzwischen gebannt sind.
       Die Listen zeigen, was damals gespielt wurde; der Nachbau ersetzt die gebannten Karten.</div>` : ''}
     <div class="decklist">${ds.map(d => `
-      <button class="deckcard" data-openlist="${esc(d.listDeck.id)}">
+      <button class="deckcard dk" data-openlist="${esc(d.listDeck.id)}" style="${domVars(d.identity)}">
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div><div class="t">${d.listDeck.placement}. ${esc(d.champion ?? d.legend.name)}</div>
             <div class="m">${esc(d.legend.name)} · ${esc(d.listDeck.player)}<br>${dots(d.identity)} ${d.identity.join(' + ')}</div></div>
@@ -736,7 +773,7 @@ function viewDecks() {
       ${state.importSkipped.map(x => `„${esc(x.m.name)}“ (${esc(x.why)})`).join(', ')}. Im Tab „Meta-Decks“ die Legende auswählen, dann erscheint sie hier.</div>` : ''}
     <p class="sub" style="margin-bottom:10px">${shown.length} von ${list.length} Decks</p>
     <div class="decklist">${shown.map(({ d, i }) => `
-      <button class="deckcard${i === best ? ' best' : ''}" data-deck="${i}">
+      <button class="deckcard dk${i === best ? ' best' : ''}" data-deck="${i}" style="${domVars(d.identity)}">
         ${i === best ? '<div class="ribbon">★ Dein stärkstes Deck</div>' : ''}
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div><div class="t">${esc(d.imported ? d.imported.name : (d.champion ?? d.legend.name))}</div>
@@ -1088,7 +1125,7 @@ function viewMeine() {
       const open = state.pinOpen === p.id;
       const ban = [...p.main.filter(([k]) => BANNED.has(k)).map(([k, c]) => `${c}× ${pinCard(k) ? cname(pinCard(k)) : k}`),
         ...(p.battlefields ?? []).filter(k => BANNED.has(k)).map(k => pinCard(k) ? cname(pinCard(k)) : k)];
-      return `<div class="deckcard" style="cursor:default">
+      return `<div class="deckcard dk" style="cursor:default;${domVars(p.identity)}">
         <div class="row" style="justify-content:space-between;align-items:flex-start">
           <div><div class="t">${esc(p.title.split(' · ')[0])}</div>
             ${p.title.includes(' · ') ? `<div class="m" style="margin:2px 0 4px">${esc(p.title.split(' · ').slice(1).join(' · '))}</div>` : ''}
@@ -1726,6 +1763,12 @@ document.addEventListener('click', async e => {
   if (t.dataset.view) { state.view = t.dataset.view; state.deckIdx = null; state.openList = null; state.metaNotice = null; return render(); }
   if (t.dataset.openlist) { state.openList = t.dataset.openlist; window.scrollTo(0, 0); return render(); }
   if (t.dataset.deckmode) { state.deckMode = t.dataset.deckmode; state.openList = null; state.deckIdx = null; return render(); }
+  if (t.dataset.goto) {
+    state.view = 'decks'; state.openList = null;
+    if (t.dataset.goto === 'favs') { state.deckMode = 'favs'; state.deckIdx = null; }
+    else { state.deckMode = 'mine'; const i = decks().findIndex(d => d.complete); state.deckIdx = i >= 0 ? i : 0; }
+    return render();
+  }
   if (t.dataset.eventgroup) { state.eventGroup = t.dataset.eventgroup; return render(); }
   if (t.dataset.fav) {
     const k = t.dataset.fav, f = favs();

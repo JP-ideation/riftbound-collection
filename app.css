@@ -1,9 +1,13 @@
 :root {
-  --bg: #0d1117; --bg2: #151b24; --bg3: #1c2430; --line: #2a3441;
-  --fg: #e6edf3; --dim: #8b98a8; --accent: #d4a24a; --accent2: #4a9fd4;
-  --ok: #3fb950; --warn: #d29922; --bad: #f85149;
-  --calm: #4fb3a5; --mind: #4a7fd4; --body: #d4813f; --fury: #e0574a; --order: #d4c04a; --chaos: #a45fd4;
-  --radius: 10px;
+  /* Riftbound: tiefes Blaugrün (Hextech-Nacht), Gold der Kartenrahmen, Hextech-Türkis */
+  --bg: #061419; --bg2: #0c222b; --bg3: #123140; --line: #1d4352;
+  --fg: #eef4f2; --dim: #8fadb5; --accent: #e9bd62; --accent2: #3cc8d4;
+  --gold-hi: #fdd79a; --gold-lo: #b8842f;
+  --ok: #46c98a; --warn: #f0b33c; --bad: #f2555a;
+  /* Domain-Farben (Rune-Farben der Karten) */
+  --calm: #3fbf8f; --mind: #3b8ee8; --body: #f28a2e; --fury: #e5484d; --order: #f2c94c; --chaos: #9b5de5;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(0,0,0,.35);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg);
@@ -251,3 +255,106 @@ nav .more-btn { display: none; }
   .filters .row { flex-wrap: nowrap; }
   .filters .row > select { flex: 1; width: auto; min-width: 140px; }
 }
+
+/* ====================== Riftbound-Design ====================== */
+body { background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(60,200,212,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(233,189,98,.07), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h2, .logo, .hero-n, .deckcard .t { font-family: "Cinzel", "Trajan Pro", Georgia, serif; letter-spacing: .3px; }
+h2 { font-size: 22px; }
+.logo { background: linear-gradient(180deg, var(--gold-hi), var(--accent) 55%, var(--gold-lo));
+  -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 17px; letter-spacing: 1.5px; }
+.logo small { -webkit-text-fill-color: var(--dim); font-family: "Inter", sans-serif; letter-spacing: .3px; }
+header { background: rgba(6,20,25,.88); border-bottom: 1px solid rgba(233,189,98,.18); }
+h3 { color: var(--accent); opacity: .85; }
+
+/* Flächen */
+.card, details.fold, .deckcard, .kpi, .chip { background: linear-gradient(180deg, rgba(255,255,255,.025), transparent), var(--bg2); }
+.card, .deckcard, details.fold { border-color: var(--line); border-radius: var(--radius); }
+.deckcard { box-shadow: var(--shadow); }
+.deckcard:hover { border-color: rgba(233,189,98,.6); }
+
+/* Knöpfe: Gold für die Hauptaktion, sonst ruhig */
+.btn { border-radius: 999px; transition: border-color .15s, background .15s, transform .1s; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: linear-gradient(180deg, var(--gold-hi), var(--accent) 45%, var(--gold-lo)); border-color: var(--gold-lo);
+  color: #241704; box-shadow: 0 2px 10px rgba(233,189,98,.25); }
+.seg .btn:not(.primary) { background: var(--bg2); }
+
+/* Eingaben */
+textarea, input[type=text], input[type=search], select { background: #081a21; border-color: var(--line); border-radius: 12px; }
+textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(60,200,212,.15); }
+
+/* Domain-Punkte mit leichtem Leuchten */
+.dom { width: 11px; height: 11px; box-shadow: 0 0 6px currentColor; }
+.dom.calm{color:var(--calm)} .dom.mind{color:var(--mind)} .dom.body{color:var(--body)}
+.dom.fury{color:var(--fury)} .dom.order{color:var(--order)} .dom.chaos{color:var(--chaos)}
+
+/* Farbleiste der Deck-Karten in den Domain-Farben */
+.dk { position: relative; overflow: hidden; }
+.dk::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--d1, var(--accent)), var(--d2, var(--accent))); }
+.dk::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(400px 120px at 100% 0%, color-mix(in srgb, var(--d2, var(--accent)) 14%, transparent), transparent 70%); }
+.deckcard.best { border-color: rgba(233,189,98,.7); box-shadow: 0 0 0 1px rgba(233,189,98,.25), var(--shadow); }
+.deckcard .score b { background: linear-gradient(180deg, var(--gold-hi), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: "Cinzel", Georgia, serif; }
+
+/* Abzeichen */
+.badge { border: 1px solid transparent; }
+.badge.tier.t1 { background: linear-gradient(180deg, rgba(253,215,154,.25), rgba(233,189,98,.12)); border-color: rgba(233,189,98,.45); color: var(--gold-hi); }
+.badge.tier.t2 { background: rgba(60,200,212,.12); border-color: rgba(60,200,212,.35); color: var(--accent2); }
+.bar-track { background: #0a1c23; height: 6px; }
+.bar-fill { background: linear-gradient(90deg, var(--accent2), var(--ok)); }
+
+/* Kartenraster */
+.tile { border-radius: 10px; border-color: rgba(233,189,98,.18); box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: transform .12s; }
+.tile:active { transform: scale(.97); }
+.tile .qty { background: linear-gradient(180deg, var(--gold-hi), var(--accent)); color: #241704; border: 0; }
+
+/* Listen */
+.lines { border-radius: 12px; }
+.line { background: var(--bg2); }
+.domhead { color: var(--fg); font-weight: 600; }
+
+/* Startkarte der Sammlung */
+.hero { position: relative; border-radius: 18px; padding: 18px; margin: 0 0 14px; overflow: hidden;
+  background: radial-gradient(500px 220px at 100% 0%, rgba(60,200,212,.18), transparent 70%),
+              linear-gradient(160deg, #123644, #0b222b 60%, #0a1d25);
+  border: 1px solid rgba(233,189,98,.28); box-shadow: var(--shadow); }
+.hero-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.hero-k { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
+.hero-n { font-size: 40px; font-weight: 700; line-height: 1.05; margin-top: 2px; }
+.hero-n small { font-size: 15px; color: var(--dim); font-family: "Inter", sans-serif; font-weight: 500; }
+.hero-s { font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+.hero-actions { display: flex; flex-direction: column; gap: 6px; }
+.dombar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin: 16px 0 8px; gap: 2px; }
+.dombar span { min-width: 4px; }
+.dombar .calm{background:var(--calm)} .dombar .mind{background:var(--mind)} .dombar .body{background:var(--body)}
+.dombar .fury{background:var(--fury)} .dombar .order{background:var(--order)} .dombar .chaos{background:var(--chaos)}
+.domlegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--dim); }
+.domlegend i { margin-right: 4px; }
+.hero-best { display: grid; grid-template-columns: 1fr auto; align-items: center; width: 100%; margin-top: 14px; text-align: left;
+  background: rgba(6,20,25,.55); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 10px; color: var(--fg); }
+.hero-best span { grid-column: 1; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .8px; }
+.hero-best b { grid-column: 1; font-size: 15px; }
+.hero-best em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: 22px; font-weight: 700; color: var(--accent); font-family: "Cinzel", Georgia, serif; }
+
+/* Untere Navigationsleiste: Glas, goldene Markierung */
+@media (max-width: 760px) {
+  nav { background: rgba(8,24,30,.94); backdrop-filter: blur(12px); border-top: 1px solid rgba(233,189,98,.2); }
+  nav button { border-top: 0; position: relative; }
+  nav button.on { color: var(--gold-hi); }
+  nav button.on::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi), var(--gold-lo)); }
+  nav button.on i { filter: drop-shadow(0 0 6px rgba(233,189,98,.6)); }
+  #moreSheet { background: #0c222b; border-color: rgba(233,189,98,.25); }
+  .hero-n { font-size: 34px; }
+}
+@media (min-width: 761px) {
+  nav button.on { color: var(--gold-hi); border-bottom-color: var(--accent); }
+}
+h2 .badge, .deckcard .t .badge { font-family: "Inter", sans-serif; letter-spacing: 0; vertical-align: 3px; }
+h2.hero-k { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 600; margin: 0; }

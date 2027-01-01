@@ -5,7 +5,7 @@
  * Rueckfall. So zieht ein neuer Deploy sofort, statt eine alte Version
  * festzuhalten. Kartenbilder vom Riot-CDN: Cache zuerst, die aendern sich nicht.
  */
-const V = 'rb-shell-v34';
+const V = 'rb-shell-v35';
 const IMG = 'rb-img-v1';
 const SHELL = ['./', 'index.html', 'app.css', 'manifest.webmanifest',
   'js/app.js', 'js/db.js', 'js/parser.js', 'js/deckbuilder.js', 'js/mechanics.js', 'js/banlist.js', 'js/rules.js', 'js/difficulty.js', 'js/guide.js',
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
 
-  if (url.hostname.endsWith('rgpub.io')) {
+  // Kartenbilder und Schriften: einmal laden, danach aus dem Cache (auch offline)
+  if (url.hostname.endsWith('rgpub.io') || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith((async () => {
       const c = await caches.open(IMG);
       const hit = await c.match(e.request);
