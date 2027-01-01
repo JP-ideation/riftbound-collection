@@ -16,7 +16,19 @@ DB = json.load(open(os.path.join(ROOT, 'data/cards.json')))['cards']
 by = {}
 for c in DB:
     by.setdefault(c['fullName'].lower(), c)
+# Signatur-Karten heißen in der Datenbank „Name, Champion“ (z. B. „Showstopper, Sett“),
+# in Decklisten meist nur „Name“: eindeutige Kurzform zusätzlich eintragen.
+_short = {}
+for k, c in list(by.items()):
+    if ', ' in k: _short.setdefault(k.split(', ')[0], set()).add(k)
+for k, full in _short.items():
+    if k not in by and len(full) == 1: by[k] = by[next(iter(full))]
 BANNED = set(m.lower() for m in re.findall(r"^\s*['\"](.+?)['\"],", open(os.path.join(ROOT, 'js/banlist.js')).read(), re.M))
+# Letzte Bannwelle (BANNED_NEW in banlist.js): Listen von davor behalten diese Karten als
+# Turnierhistorie – die App markiert sie als gebannt und ersetzt sie im Nachbau.
+_bl = open(os.path.join(ROOT, 'js/banlist.js')).read()
+BANNED_NEW = set(m.lower() for m in re.findall(r"^\s*['\"](.+?)['\"],", _bl.split('BANNED_NEW')[1].split(']);')[0], re.M))
+BANNED_AS_OF = re.search(r"BANNED_AS_OF = '([\d-]+)'", _bl)[1]
 MOBA = 'mobalytics.gg'
 decks = [
  dict(legend='Pridestalker', champion='Rengar', event='Regional Qualifier Los Angeles (DSG Prismaticism, 14-0-2) – nach dem Bann', placement='1.', date='2026-09-27', source='riftbound.zone / riftmana.com', weight=2,
@@ -126,6 +138,26 @@ decks = [
    cards="1 Kai'Sa, Survivor; 3 Ravenbloom Student; 3 Hextech Ray; 2 Watchful Sentry; 2 Cleave; 2 Retreat; 2 Stupefy; 2 Falling Star; 2 Pouty Poro; 1 Darius, Trifarian; 2 Thousand-Tailed Watcher; 2 Smoke Screen; 2 Void Seeker"),
 ]
 legends = {c['fullName'].lower(): c for c in DB if c['type']=='legend'}
+
+# --- Listen nach dem Bann vom 23.11.2026 aus scripts/lists/*.json (vollständige Decks mit
+# Schlachtfeldern, Runen und Sideboard; Format: parse_rr-Ausgabe, eine Liste je Eintrag) ---
+LEGEND_ALIAS = {'wuju bladesman': 'Wuju Bladesman, Starter'}
+def legend_of(name):
+    short = name.split(', ', 1)[-1]
+    return LEGEND_ALIAS.get(short.lower(), short)
+for fn in sorted(os.listdir(os.path.join(ROOT, 'scripts/lists'))):
+    if not fn.endswith('.json'): continue
+    for x in json.load(open(os.path.join(ROOT, 'scripts/lists', fn))):
+        champ = x['champion']
+        main = [[1, champ]] + x['main']
+        n_main = sum(n for n, _ in main)
+        note = f' – Quelle nennt {n_main} Hauptdeck-Karten' if n_main != 40 else ''
+        decks.append(dict(
+            legend=legend_of(x['legend']), champion=champ.split(',')[0], era='Post-Bann', weight=x['weight'],
+            event=f"{x['event']} ({x['player']}) – nach dem Bann, {x['players']} Spieler{note}",
+            placement=f"{x['place']}.", date=x['date'], source=x['source'], group=x['group'],
+            cards='; '.join(f'{n} {c}' for n, c in main),
+            battlefields=[c for _, c in x['bf']], runes=x['runes'], side=x['side']))
 # Turnier, zu dem eine Liste gehört – für die Turnier-Reiter im Decks-Tab
 GROUPS = [
   ('Regional Championship Europe', 'Regional Championship Europe – Stuttgart 2026'),
@@ -144,6 +176,13 @@ for d in decks:
     assert L, d['legend']
     ident = set(L['domains'])
     cards, dropped = [], []
+    def check(name):
+        c = by.get(name.lower())
+        if not c: return None, 'nicht in DB'
+        if c['type'] not in ('unit','spell','gear'): return None, f'Typ {c["type"]}'
+        if any(x!='colorless' and x not in ident for x in c['domains']): return None, f'Domain {c["domains"]}'
+        if name.lower() in BANNED and not (name.lower() in BANNED_NEW and d['date'] < BANNED_AS_OF): return None, 'gebannt'
+        return c, None
     for part in d['cards'].split(';'):
         m = re.match(r'\s*(\d+)\s+(.+?)\s*$', part)
         n, name = int(m[1]), m[2]
@@ -151,28 +190,41 @@ for d in decks:
         if not c: dropped.append(f'{name} (nicht in DB)'); continue
         if c['type'] not in ('unit','spell','gear'): dropped.append(f'{name} (Typ {c["type"]})'); continue
         if any(x!='colorless' and x not in ident for x in c['domains']): dropped.append(f'{name} (Domain {c["domains"]})'); continue
-        if name.lower() in BANNED: dropped.append(f'{name} (gebannt)'); continue
-        cards.append([c['fullName'], min(n,3)])
+        if name.lower() in BANNED and not (name.lower() in BANNED_NEW and d['date'] < BANNED_AS_OF): dropped.append(f'{name} (gebannt)'); continue
+        hit = next((x for x in cards if x[0] == c['fullName']), None)
+        if hit: hit[1] = min(hit[1] + n, 3)
+        else: cards.append([c['fullName'], min(n,3)])
+    side = []
+    for n, name in d.get('side', []):
+        c, why = check(name)
+        if not c: dropped.append(f'{name} (Sideboard, {why})'); continue
+        side.append([c['fullName'], n])
+    bfs = [by[b.lower()]['fullName'] for b in d.get('battlefields', []) if b.lower() in by and b.lower() not in BANNED]
+    runes = [[by[r.lower()]['fullName'], n] for n, r in d.get('runes', []) if r.lower() in by]
     # Vendetta-Listen (vor Radiance) zählen nur ein Viertel: Wo es schon genug
     # Radiance-Community-Decks gibt, sind die das Vorbild (Gewicht 0,6).
     era = d.get('era', 'Vendetta')
-    w = d.get('weight', 1) * (0.25 if era == 'Vendetta' else 1)
-    out.append(dict(weight=w, era=era, group=d.get('group') or group_of(d['event']), name=f"{d['champion']} – {L['name']} · {d['event']}", legend=L['fullName'], event=d['event'], placement=d['placement'], date=d['date'], source=d['source'], cards=cards))
+    # Vendetta ein Viertel; Radiance-Listen von vor dem Bann (23.11.) 0,4 – sie enthalten gebannte Karten.
+    w = d.get('weight', 1) * {'Vendetta': 0.25, 'Radiance': 0.4}.get(era, 1)
+    out.append(dict(weight=w, era=era, group=d.get('group') or group_of(d['event']), name=f"{d['champion']} – {L['name']} · {d['event']}", legend=L['fullName'], event=d['event'], placement=d['placement'], date=d['date'], source=d['source'], cards=cards,
+        **({'battlefields': bfs} if bfs else {}), **({'runes': runes} if runes else {}), **({'side': side} if side else {})))
     report.append(f"{d['champion']:10} {len(cards):2} Karten ({sum(x[1] for x in cards):2} Ex.) | entfernt: {', '.join(dropped) or '-'}")
 print('\n'.join(report))
-# Vorläufig für Radiance (Set seit 23.10.): Tier 1 = die Legenden mit den besten
-# Ergebnissen im Radiance-Day-1-Bericht; die Vendetta-Tier-1 ohne Radiance-Belege
-# stehen in Tier 2, bis neue Ergebnisse vorliegen.
+# Nach dem Bann vom 23.11.2026: riftbound.gg Meta-Report 28.12.2026 (öffentlicher Teil: Sett S,
+# Rek'Sai und Fiora unter den vier bestbewerteten, Vex A, Irelia und Master Yi B; Kai'Sa, Ornn,
+# Riven aus D heraus) und Tierliste 02.12.; ergänzt um Turniersiege: Kennen gewinnt RC Las Vegas
+# und Qingdao (1.240 Spieler), Nasus Showdown Mexico City (519), Azir $9K Anniversary.
+# Abbildung: S/A → 1, B und starke Turnierergebnisse → 2, C → 3.
 TIERS = {
-  # riftbound.gg Radiance-Tierliste (Stand 06.11.2026): S und Tier 1 → 1, Tier 2 → 2, Tier 3 → 3
-  'The Exile': 1, 'Daughter of the Void': 1, 'Heart of the Tempest': 1,
-  'Gloomist': 2, 'Wuju Bladesman, Starter': 2, 'Defender of Tomorrow': 2, 'Blade Dancer': 2, 'Pridestalker': 2, 'Rogue Assassin': 2,
-  'Void Burrower': 3, 'Voidreaver': 3, 'Herald of the Arcane': 3, 'The Boss': 3, 'Deceiver': 3,
+  'The Boss': 1, 'Void Burrower': 1, 'Grand Duelist': 1, 'Gloomist': 1, 'Heart of the Tempest': 1,
+  'Blade Dancer': 2, 'Wuju Bladesman, Starter': 2, 'Curator of the Sands': 2, 'Emperor of the Sands': 2,
+  'Bashful Bloom': 2, 'Scorn of the Moon': 2,
+  'Daughter of the Void': 3, 'Fire Below the Mountain': 3, 'The Exile': 3, "Agony's Embrace": 3, 'Pridestalker': 3,
 }
 for k in TIERS: assert k.lower() in legends, k
 json.dump(dict(
-  updated='2026-11-09',
-  tiers=dict(source='riftbound.gg/tier-list (Radiance)', date='2026-11-06',
+  updated='2027-01-01',
+  tiers=dict(source='riftbound.gg Meta-Report (nach dem Bann) + Turniersiege', date='2026-12-28',
              legends={legends[k.lower()]['fullName']: t for k, t in TIERS.items()}),
-  note='Kernlisten aus Top-8- und Best-Of-Decks der Regional Qualifiers der Vendetta-Saison (Utrecht, Barcelona, Singapur, Sydney, Hartford, Vancouver, Atlanta, Los Angeles) und Turniere nach dem Bann vom 18.09. (RQ Los Angeles: Rengar, Irelia, Azir; Kennen: Convergence #3). Aus öffentlich einsehbaren Turnierberichten übernommen und gegen die offizielle Kartendatenbank, die Domain-Identität der Legende und die Bannliste vom 18.09.2026 geprüft. Listen nach dem Bann zählen doppelt. Teils unvollständig; Sideboards nicht enthalten. Seit Radiance (23.10.) zählen diese Vendetta-Listen nur noch ein Viertel – wo es genug Radiance-Decks gibt, ist die Community-Kernliste das Vorbild. Radiance-Turnierlisten: Regional Championship Europe (08.11., 315 Spieler), Showdown Orlando (01.11., 556 Spieler), LDXP Sacramento Showdown (26.10., 755 Spieler) und Runes & Rift Open #25 (18.10., 22 Spieler).',
+  note='Kernlisten aus Top-8- und Best-Of-Decks der Regional Qualifiers der Vendetta-Saison (Utrecht, Barcelona, Singapur, Sydney, Hartford, Vancouver, Atlanta, Los Angeles) und Turniere nach dem Bann vom 18.09. (RQ Los Angeles: Rengar, Irelia, Azir; Kennen: Convergence #3). Aus öffentlich einsehbaren Turnierberichten übernommen und gegen die offizielle Kartendatenbank, die Domain-Identität der Legende und die Bannliste vom 18.09.2026 geprüft. Listen nach dem Bann zählen doppelt. Teils unvollständig; Sideboards nicht enthalten. Seit Radiance (23.10.) zählen diese Vendetta-Listen nur noch ein Viertel – wo es genug Radiance-Decks gibt, ist die Community-Kernliste das Vorbild. Nach dem Bann vom 23.11. (volle Listen mit Schlachtfeldern, Runen und Sideboard, scripts/lists): Regional Open Qingdao (06.12., 1.240 Spieler), Showdown Budapest (29.11., 545), Showdown Manila (29.11., 513), $9K Anniversary Top 16 (29.11., 171, online). Radiance-Listen von vor dem Bann zählen nur noch 0,4. Frühere Radiance-Turnierlisten: Regional Championship Europe (08.11., 315 Spieler), Showdown Orlando (01.11., 556 Spieler), LDXP Sacramento Showdown (26.10., 755 Spieler) und Runes & Rift Open #25 (18.10., 22 Spieler).',
   decks=out), open(os.path.join(ROOT, 'data/meta.json'),'w'), ensure_ascii=False, indent=1)

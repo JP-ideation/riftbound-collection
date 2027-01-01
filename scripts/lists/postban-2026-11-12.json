@@ -1,0 +1,5698 @@
+[
+ {
+  "place": 1,
+  "player": "沈阳哇谷.山青知",
+  "legendName": "Kennen",
+  "legend": "Kennen, Heart of the Tempest",
+  "champion": "Kennen, Storm of Shuriken",
+  "main": [
+   [
+    2,
+    "Fizz, Trickster"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    3,
+    "Trifarian Captain"
+   ],
+   [
+    3,
+    "Tail-Cloaked Matriarch"
+   ],
+   [
+    3,
+    "Tornado Warrior"
+   ],
+   [
+    3,
+    "Traveling Merchant"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Seal of Discord"
+   ],
+   [
+    3,
+    "Lightning Rush"
+   ],
+   [
+    1,
+    "Cemetery Attendant"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Minefield"
+   ],
+   [
+    1,
+    "Zaun Warrens"
+   ],
+   [
+    1,
+    "Trifarian War Camp"
+   ]
+  ],
+  "runes": [
+   [
+    9,
+    "Chaos Rune"
+   ],
+   [
+    3,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    2,
+    "Decree of Unity"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    2,
+    "Hunting Dog"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ],
+   [
+    1,
+    "Switcheroo"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 2,
+  "player": "TK.Gambit.叶",
+  "legendName": "Diana",
+  "legend": "Diana, Scorn of the Moon",
+  "champion": "Diana, Lunari",
+  "main": [
+   [
+    3,
+    "Hwei, Brooding Painter"
+   ],
+   [
+    2,
+    "Fizz, Trickster"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    2,
+    "Hard Bargain"
+   ],
+   [
+    2,
+    "Flash"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    2,
+    "Acceptable Losses"
+   ],
+   [
+    3,
+    "Ride the Wind"
+   ],
+   [
+    2,
+    "Moonfall"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Retreat"
+   ],
+   [
+    3,
+    "Patched Porobot"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    1,
+    "Siren's Song"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Sandswept Tomb"
+   ],
+   [
+    1,
+    "Ripper's Bay"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Mind Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "Moonfall"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Acceptable Losses"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ],
+   [
+    1,
+    "Existential Dread"
+   ],
+   [
+    1,
+    "Bellows Breath"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Angler Beast"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 3,
+  "player": "JHM· 豆浆",
+  "legendName": "Fiora",
+  "legend": "Fiora, Grand Duelist",
+  "champion": "Fiora, Victorious",
+  "main": [
+   [
+    1,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    2,
+    "Vi, Peacekeeper"
+   ],
+   [
+    1,
+    "Poppy, Paragon"
+   ],
+   [
+    2,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Sea Monkey"
+   ],
+   [
+    3,
+    "Shepherd's Heirloom"
+   ],
+   [
+    3,
+    "Pillaged Armory"
+   ],
+   [
+    1,
+    "Portable Portal"
+   ],
+   [
+    2,
+    "Kinkou Initiate"
+   ],
+   [
+    2,
+    "First Mate"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    2,
+    "Call to Glory"
+   ],
+   [
+    2,
+    "Rampage"
+   ],
+   [
+    2,
+    "Hidden Blade"
+   ],
+   [
+    3,
+    "Rift Herald"
+   ],
+   [
+    2,
+    "Harnessed Dragon"
+   ],
+   [
+    1,
+    "Mordekaiser, Dominating"
+   ],
+   [
+    2,
+    "Riposte"
+   ],
+   [
+    2,
+    "Skystrike Squadron"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Monastery of Hirana"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Valley of Idols"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Order Rune"
+   ],
+   [
+    6,
+    "Body Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Strength"
+   ],
+   [
+    2,
+    "Ashe, Focused"
+   ],
+   [
+    1,
+    "Rampage"
+   ],
+   [
+    1,
+    "Repulse"
+   ],
+   [
+    1,
+    "Salvage"
+   ],
+   [
+    1,
+    "Onslaught"
+   ],
+   [
+    1,
+    "Shady Spectacles"
+   ],
+   [
+    1,
+    "Dockside Lock-Up"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 4,
+  "player": "沈阳哇谷.咸盐一勺半",
+  "legendName": "Azir",
+  "legend": "Azir, Emperor of the Sands",
+  "champion": "Azir, Sovereign",
+  "main": [
+   [
+    2,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "Deathgrip"
+   ],
+   [
+    2,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    2,
+    "Hand Hammer"
+   ],
+   [
+    3,
+    "Soul Sword"
+   ],
+   [
+    3,
+    "Brutalizer"
+   ],
+   [
+    3,
+    "Doran's Shield"
+   ],
+   [
+    3,
+    "Eye of the Herald"
+   ],
+   [
+    3,
+    "Arise!"
+   ],
+   [
+    3,
+    "Guards!"
+   ],
+   [
+    2,
+    "Hidden Blade"
+   ],
+   [
+    3,
+    "B.F. Sword"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    1,
+    "Shadow's Call"
+   ],
+   [
+    1,
+    "Sacrifice"
+   ],
+   [
+    1,
+    "Charm"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Hall of Legends"
+   ],
+   [
+    1,
+    "Ornn's Forge"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    5,
+    "Order Rune"
+   ],
+   [
+    7,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Unity"
+   ],
+   [
+    2,
+    "Salvage"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    2,
+    "Ashe, Focused"
+   ],
+   [
+    1,
+    "Defy"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 5,
+  "player": "沈阳哇谷.咸盐一勺半",
+  "legendName": "Diana",
+  "legend": "Diana, Scorn of the Moon",
+  "champion": "Diana, Lunari",
+  "main": [
+   [
+    3,
+    "Vex, Apathetic"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    3,
+    "Hwei, Brooding Painter"
+   ],
+   [
+    3,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Gust"
+   ],
+   [
+    3,
+    "Retreat"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    3,
+    "Patched Porobot"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    2,
+    "Cloth Armor"
+   ],
+   [
+    3,
+    "Moonfall"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    2,
+    "Hard Bargain"
+   ],
+   [
+    2,
+    "Plundering Poro"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Ruined Monastery"
+   ],
+   [
+    1,
+    "Ripper's Bay"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Chaos Rune"
+   ],
+   [
+    5,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    2,
+    "Temporal Breach"
+   ],
+   [
+    2,
+    "Acceptable Losses"
+   ],
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "Wages of Pain"
+   ],
+   [
+    1,
+    "Soulgorger"
+   ],
+   [
+    1,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    1,
+    "Flash"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 6,
+  "player": "TXG.粉色商业街.暗律",
+  "legendName": "Azir",
+  "legend": "Azir, Emperor of the Sands",
+  "champion": "Azir, Sovereign",
+  "main": [
+   [
+    1,
+    "Kennen, Keeper of Balance"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    2,
+    "Deathgrip"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Arise!"
+   ],
+   [
+    2,
+    "Hand Hammer"
+   ],
+   [
+    3,
+    "Soul Sword"
+   ],
+   [
+    3,
+    "Doran's Shield"
+   ],
+   [
+    3,
+    "Brutalizer"
+   ],
+   [
+    3,
+    "B.F. Sword"
+   ],
+   [
+    3,
+    "Eye of the Herald"
+   ],
+   [
+    3,
+    "Guards!"
+   ],
+   [
+    3,
+    "Hidden Blade"
+   ],
+   [
+    2,
+    "Battle Preparations"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Hall of Legends"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ],
+   [
+    1,
+    "Trifarian War Camp"
+   ]
+  ],
+  "runes": [
+   [
+    5,
+    "Order Rune"
+   ],
+   [
+    7,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Vi, Peacekeeper"
+   ],
+   [
+    2,
+    "Decree of Unity"
+   ],
+   [
+    2,
+    "Salvage"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Charm"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 7,
+  "player": "梦之星咕嘎乐色",
+  "legendName": "Lillia",
+  "legend": "Lillia, Bashful Bloom",
+  "champion": "Lillia, Fae Fawn",
+  "main": [
+   [
+    3,
+    "Life from Stone"
+   ],
+   [
+    3,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "Twilight Shroud"
+   ],
+   [
+    3,
+    "Smoke and Mirrors"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    2,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Consult the Past"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ],
+   [
+    1,
+    "Invigorating Bloom"
+   ],
+   [
+    3,
+    "Frigid Jewel"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    3,
+    "Irelia, Fervent"
+   ],
+   [
+    2,
+    "Scuttle Crab"
+   ],
+   [
+    1,
+    "Sprite Fountain"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "The Academy"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Lilting Lullaby"
+   ],
+   [
+    1,
+    "Defy"
+   ],
+   [
+    1,
+    "Sprite Fountain"
+   ],
+   [
+    1,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Diana, Lunari"
+   ],
+   [
+    2,
+    "Time Warp"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 8,
+  "player": "剑客桌游 飞行雪绒",
+  "legendName": "Lillia",
+  "legend": "Lillia, Bashful Bloom",
+  "champion": "Lillia, Fae Fawn",
+  "main": [
+   [
+    3,
+    "Battle Preparations"
+   ],
+   [
+    3,
+    "Sprite Fountain"
+   ],
+   [
+    3,
+    "Smoke and Mirrors"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    3,
+    "Irelia, Fervent"
+   ],
+   [
+    3,
+    "Life from Stone"
+   ],
+   [
+    3,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    3,
+    "Mask of Foresight"
+   ],
+   [
+    2,
+    "Brutalizer"
+   ],
+   [
+    1,
+    "Lonely Poro"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Dusk Rose Lab"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    5,
+    "Mind Rune"
+   ],
+   [
+    7,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Lilting Lullaby"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Janna, Savior"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ]
+  ],
+  "event": "Regional Open Qingdao",
+  "players": 1240,
+  "date": "2026-12-06",
+  "source": "runesandrift.com",
+  "group": "Regional Open Qingdao 2026",
+  "weight": 3
+ },
+ {
+  "place": 1,
+  "player": "PoW Kapi",
+  "legendName": "Ornn",
+  "legend": "Ornn, Fire Below the Mountain",
+  "champion": "Ornn, Blacksmith",
+  "main": [
+   [
+    2,
+    "Aspiring Engineer"
+   ],
+   [
+    3,
+    "Brutalizer"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    3,
+    "Clockwork Keeper"
+   ],
+   [
+    1,
+    "Cloth Armor"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    1,
+    "Mask of Foresight"
+   ],
+   [
+    3,
+    "Patched Porobot"
+   ],
+   [
+    3,
+    "Pit Crew"
+   ],
+   [
+    3,
+    "Poro Snax"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Seal of Focus"
+   ],
+   [
+    3,
+    "Sprite Fountain"
+   ],
+   [
+    3,
+    "Sterak's Gage"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Ornn's Forge"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ],
+   [
+    1,
+    "Veiled Temple"
+   ]
+  ],
+  "runes": [
+   [
+    9,
+    "Calm Rune"
+   ],
+   [
+    3,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Charm"
+   ],
+   [
+    3,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    3,
+    "Disarming Rake"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 2,
+  "player": "HXN Tats",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    3,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Evelynn, Entrancing"
+   ],
+   [
+    3,
+    "Find Your Center"
+   ],
+   [
+    1,
+    "Flash"
+   ],
+   [
+    3,
+    "Guardian Angel"
+   ],
+   [
+    2,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Orianna, Exquisite"
+   ],
+   [
+    1,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    3,
+    "Adaptatron"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Orianna, Exquisite"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 3,
+  "player": "Viktor",
+  "legendName": "Master Yi",
+  "legend": "Master Yi, Wuju Bladesman",
+  "champion": "Master Yi, Tempered",
+  "main": [
+   [
+    1,
+    "Alpha Strike"
+   ],
+   [
+    3,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Elnuk Herd"
+   ],
+   [
+    2,
+    "En Garde"
+   ],
+   [
+    3,
+    "First Mate"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Onslaught"
+   ],
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    1,
+    "Rampage"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    2,
+    "Ruin Runner"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    1,
+    "Sterak's Gage"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Grove of the God-Willow"
+   ],
+   [
+    1,
+    "Power Nexus"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Body Rune"
+   ],
+   [
+    5,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Alpha Strike"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    3,
+    "Nami, Headstrong"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 4,
+  "player": "Gillian Thomas",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    3,
+    "Boots of Swiftness"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    3,
+    "Guardian Angel"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    3,
+    "Orianna, Exquisite"
+   ],
+   [
+    2,
+    "Reckless Innovator"
+   ],
+   [
+    1,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    2,
+    "Adaptatron"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 5,
+  "player": "Redik",
+  "legendName": "Lillia",
+  "legend": "Lillia, Bashful Bloom",
+  "champion": "Lillia, Fae Fawn",
+  "main": [
+   [
+    2,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    2,
+    "Consult the Past"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Frigid Jewel"
+   ],
+   [
+    3,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Invigorating Bloom"
+   ],
+   [
+    3,
+    "Irelia, Fervent"
+   ],
+   [
+    3,
+    "Life from Stone"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    2,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Smoke and Mirrors"
+   ],
+   [
+    2,
+    "Sprite Fountain"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Dusk Rose Lab"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Calm Rune"
+   ],
+   [
+    5,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Janna, Savior"
+   ],
+   [
+    1,
+    "Lilting Lullaby"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 6,
+  "player": "wojtek",
+  "legendName": "Nasus",
+  "legend": "Nasus, Curator of the Sands",
+  "champion": "Nasus, Ascended",
+  "main": [
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    3,
+    "Bellows Breath"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Find Your Center"
+   ],
+   [
+    3,
+    "Life from Stone"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Retreat"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Steel Paws"
+   ],
+   [
+    3,
+    "Temporal Breach"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    3,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    1,
+    "Time Warp"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Forgotten Monument"
+   ],
+   [
+    1,
+    "Rockfall Path"
+   ],
+   [
+    1,
+    "Sigil of the Storm"
+   ]
+  ],
+  "runes": [
+   [
+    4,
+    "Calm Rune"
+   ],
+   [
+    8,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    2,
+    "Not So Fast"
+   ],
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 7,
+  "player": "HXN TEMPETEDELANEIGE",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    3,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    3,
+    "Find Your Center"
+   ],
+   [
+    1,
+    "Flash"
+   ],
+   [
+    3,
+    "Guardian Angel"
+   ],
+   [
+    1,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Lonely Poro"
+   ],
+   [
+    1,
+    "Pyke, Returned"
+   ],
+   [
+    2,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Adaptatron"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Irelia, Fervent"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 8,
+  "player": "CC Jey",
+  "legendName": "Kai’Sa",
+  "legend": "Kai'sa, Daughter of the Void",
+  "champion": "Kai'Sa, Survivor",
+  "main": [
+   [
+    2,
+    "Bellows Breath"
+   ],
+   [
+    2,
+    "Bilgewater Tracker"
+   ],
+   [
+    3,
+    "Falling Star"
+   ],
+   [
+    1,
+    "Ferrous Forerunner"
+   ],
+   [
+    3,
+    "Hextech Ray"
+   ],
+   [
+    2,
+    "Lecturing Yordle"
+   ],
+   [
+    3,
+    "Noxus Hopeful"
+   ],
+   [
+    3,
+    "Plundering Poro"
+   ],
+   [
+    1,
+    "Singularity"
+   ],
+   [
+    3,
+    "Sky Splitter"
+   ],
+   [
+    2,
+    "Smoke Screen"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    2,
+    "Temporal Breach"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    3,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    2,
+    "Time Warp"
+   ],
+   [
+    1,
+    "Void Seeker"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Frozen Fortress"
+   ],
+   [
+    1,
+    "The Candlelit Sanctum"
+   ],
+   [
+    1,
+    "Void Gate"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Fury Rune"
+   ],
+   [
+    6,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Brittle Steel"
+   ],
+   [
+    1,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Ferrous Forerunner"
+   ],
+   [
+    1,
+    "Icathian Rain"
+   ],
+   [
+    2,
+    "Noxus Saboteur"
+   ],
+   [
+    2,
+    "Pickpocket"
+   ],
+   [
+    1,
+    "Thermo Beam"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ]
+  ],
+  "event": "Showdown Budapest",
+  "players": 545,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Budapest 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 1,
+  "player": "Andre Ryan See",
+  "legendName": "Evelynn",
+  "legend": "Evelynn, Agony's Embrace",
+  "champion": "Evelynn, Entrancing",
+  "main": [
+   [
+    2,
+    "Bedeviling Stranger"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    2,
+    "Ember Monk"
+   ],
+   [
+    1,
+    "Ezreal, Prodigy"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    3,
+    "Gutter Guardian"
+   ],
+   [
+    3,
+    "Hold 'Em"
+   ],
+   [
+    2,
+    "K'Sante, Courageous"
+   ],
+   [
+    1,
+    "Momentary Companion"
+   ],
+   [
+    2,
+    "Punch First"
+   ],
+   [
+    3,
+    "Pyke, Returned"
+   ],
+   [
+    2,
+    "Rampage"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    3,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Bandle Scouts' Academy"
+   ],
+   [
+    1,
+    "Packed Amphitheater"
+   ],
+   [
+    1,
+    "Startipped Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Body Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    2,
+    "Decree of Strength"
+   ],
+   [
+    2,
+    "Graves, Blasting Through"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    2,
+    "Stalwart Goatherd"
+   ],
+   [
+    1,
+    "Unyielding Spirit"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 2,
+  "player": "Elijah San Juan",
+  "legendName": "Evelynn",
+  "legend": "Evelynn, Agony's Embrace",
+  "champion": "Evelynn, Entrancing",
+  "main": [
+   [
+    2,
+    "Bedeviling Stranger"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Ezreal, Prodigy"
+   ],
+   [
+    1,
+    "Fizz, Trickster"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    3,
+    "Gutter Guardian"
+   ],
+   [
+    3,
+    "Hold 'Em"
+   ],
+   [
+    2,
+    "K'Sante, Courageous"
+   ],
+   [
+    2,
+    "Momentary Companion"
+   ],
+   [
+    2,
+    "Punch First"
+   ],
+   [
+    3,
+    "Pyke, Returned"
+   ],
+   [
+    3,
+    "Rampage"
+   ],
+   [
+    2,
+    "Reckless Innovator"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Bandle Scouts' Academy"
+   ],
+   [
+    1,
+    "Rakelstake"
+   ],
+   [
+    1,
+    "Startipped Peak"
+   ]
+  ],
+  "runes": [
+   [
+    5,
+    "Body Rune"
+   ],
+   [
+    7,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    1,
+    "Fizz, Trickster"
+   ],
+   [
+    2,
+    "Graves, Blasting Through"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 3,
+  "player": "Lorenzo Dyogi",
+  "legendName": "Kennen",
+  "legend": "Kennen, Heart of the Tempest",
+  "champion": "Kennen, Storm of Shuriken",
+  "main": [
+   [
+    2,
+    "Baron Nashor"
+   ],
+   [
+    2,
+    "Deathgrip"
+   ],
+   [
+    2,
+    "Fizz, Trickster"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    3,
+    "Lightning Rush"
+   ],
+   [
+    2,
+    "Mordekaiser, Dominating"
+   ],
+   [
+    3,
+    "Pack of Wonders"
+   ],
+   [
+    2,
+    "Ride the Wind"
+   ],
+   [
+    3,
+    "Rift Herald"
+   ],
+   [
+    2,
+    "Sacrifice"
+   ],
+   [
+    2,
+    "Soaring Scout"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Switcheroo"
+   ],
+   [
+    1,
+    "The Harrowing"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    3,
+    "Treasure Trove"
+   ],
+   [
+    3,
+    "Trifarian Captain"
+   ],
+   [
+    2,
+    "Vanguard Captain"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Ruined Monastery"
+   ],
+   [
+    1,
+    "Sigil of the Storm"
+   ],
+   [
+    1,
+    "Zaun Warrens"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Chaos Rune"
+   ],
+   [
+    5,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    2,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    1,
+    "Angler Beast"
+   ],
+   [
+    1,
+    "Decree of Unity"
+   ],
+   [
+    1,
+    "Soulgorger"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "The Ruination"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 4,
+  "player": "Andrian Perez",
+  "legendName": "Riven",
+  "legend": "Riven, The Exile",
+  "champion": "Riven, Deserter",
+  "main": [
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    3,
+    "Astral Heron"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    3,
+    "Blade of the Exile"
+   ],
+   [
+    2,
+    "Blitzcrank, Impassive"
+   ],
+   [
+    2,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    1,
+    "Irelia, Fervent"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    3,
+    "Reckless Innovator"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    3,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    2,
+    "Traveling Merchant"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    3,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Forge of the Fluft"
+   ],
+   [
+    1,
+    "Hunters' Circle"
+   ],
+   [
+    1,
+    "Rakelstake"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Adaptatron"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Hush"
+   ],
+   [
+    1,
+    "Irelia, Fervent"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 5,
+  "player": "Arcturus Gabriel Mendenilla",
+  "legendName": "Vex",
+  "legend": "Vex, Gloomist",
+  "champion": "Vex, Apathetic",
+  "main": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    3,
+    "Astral Heron"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    1,
+    "Evelynn, Entrancing"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Irelia, Fervent"
+   ],
+   [
+    1,
+    "Pyke, Returned"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    3,
+    "Sneaky Deckhand"
+   ],
+   [
+    3,
+    "Steel Paws"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Tideturner"
+   ],
+   [
+    3,
+    "Tornado Warrior"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Bandle Scouts' Academy"
+   ],
+   [
+    1,
+    "Hunters' Circle"
+   ],
+   [
+    1,
+    "Startipped Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    2,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 6,
+  "player": "lovestorm",
+  "legendName": "Akali",
+  "legend": "Akali, Rogue Assassin",
+  "champion": "Akali, Deadly Weapon",
+  "main": [
+   [
+    2,
+    "Blitzcrank, Impassive"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    3,
+    "Falling Star"
+   ],
+   [
+    3,
+    "Ferrous Forerunner"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    3,
+    "Jhin, Murderous Artist"
+   ],
+   [
+    3,
+    "Kai'Sa, Survivor"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Long Sword"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Shuriken Flip"
+   ],
+   [
+    1,
+    "Sterak's Gage"
+   ],
+   [
+    2,
+    "Vilemaw"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Threshold of the Gray"
+   ],
+   [
+    1,
+    "Void Gate"
+   ]
+  ],
+  "runes": [
+   [
+    5,
+    "Calm Rune"
+   ],
+   [
+    7,
+    "Fury Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Against the Odds"
+   ],
+   [
+    1,
+    "Akali, Silent"
+   ],
+   [
+    1,
+    "Brittle Steel"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Decree of Rage"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Tryndamere, Barbarian"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 7,
+  "player": "Jude Kevin Chu",
+  "legendName": "Vex",
+  "legend": "Vex, Gloomist",
+  "champion": "Vex, Apathetic",
+  "main": [
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    3,
+    "Astral Heron"
+   ],
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    1,
+    "Blitzcrank, Impassive"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    1,
+    "Discipline"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Janna, Savior"
+   ],
+   [
+    1,
+    "Kharox"
+   ],
+   [
+    2,
+    "Pyke, Returned"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    2,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Sneaky Deckhand"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    3,
+    "Steel Paws"
+   ],
+   [
+    3,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    3,
+    "Tornado Warrior"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Bandle Scouts' Academy"
+   ],
+   [
+    1,
+    "Hunters' Circle"
+   ],
+   [
+    1,
+    "Startipped Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 8,
+  "player": "Simon Juleovenz Garnace",
+  "legendName": "Nasus",
+  "legend": "Nasus, Curator of the Sands",
+  "champion": "Nasus, Ascended",
+  "main": [
+   [
+    1,
+    "Astral Heron"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    2,
+    "Bellows Breath"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    3,
+    "Find Your Center"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Life from Stone"
+   ],
+   [
+    2,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    2,
+    "Temporal Breach"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    3,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    1,
+    "Time Warp"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Rockfall Path"
+   ],
+   [
+    1,
+    "Sigil of the Storm"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Bellows Breath"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ]
+  ],
+  "event": "Showdown Manila",
+  "players": 513,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Riftbound Showdown Manila 2026",
+  "weight": 2.5
+ },
+ {
+  "place": 1,
+  "player": "PvH",
+  "legendName": "Azir",
+  "legend": "Azir, Emperor of the Sands",
+  "champion": "Azir, Sovereign",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Hidden Blade"
+   ],
+   [
+    3,
+    "Doran's Shield"
+   ],
+   [
+    3,
+    "Brutalizer"
+   ],
+   [
+    3,
+    "Eye of the Herald"
+   ],
+   [
+    3,
+    "Guards!"
+   ],
+   [
+    3,
+    "B.F. Sword"
+   ],
+   [
+    3,
+    "Arise!"
+   ],
+   [
+    3,
+    "Soul Sword"
+   ],
+   [
+    3,
+    "Hand Hammer"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Deathgrip"
+   ],
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    1,
+    "Vi, Peacekeeper"
+   ],
+   [
+    1,
+    "Kennen, Keeper of Balance"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Trifarian War Camp"
+   ],
+   [
+    1,
+    "Hall of Legends"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Calm Rune"
+   ],
+   [
+    5,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Salvage"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Unity"
+   ],
+   [
+    1,
+    "Ashe, Focused"
+   ],
+   [
+    1,
+    "Vi, Peacekeeper"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 2,
+  "player": "tallbeans",
+  "legendName": "Fiora",
+  "legend": "Fiora, Grand Duelist",
+  "champion": "Fiora, Victorious",
+  "main": [
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    3,
+    "Riposte"
+   ],
+   [
+    3,
+    "Kinkou Initiate"
+   ],
+   [
+    3,
+    "Elder Dragon"
+   ],
+   [
+    3,
+    "Shepherd's Heirloom"
+   ],
+   [
+    3,
+    "Rift Herald"
+   ],
+   [
+    3,
+    "Rampage"
+   ],
+   [
+    2,
+    "First Mate"
+   ],
+   [
+    1,
+    "Hidden Blade"
+   ],
+   [
+    1,
+    "Portable Portal"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    3,
+    "Kayle, Justified"
+   ],
+   [
+    3,
+    "Mordekaiser, Dominating"
+   ],
+   [
+    2,
+    "Poppy, Paragon"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Monastery of Hirana"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Forgotten Library"
+   ]
+  ],
+  "runes": [
+   [
+    8,
+    "Body Rune"
+   ],
+   [
+    4,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Sabotage"
+   ],
+   [
+    2,
+    "Hidden Blade"
+   ],
+   [
+    2,
+    "Repulse"
+   ],
+   [
+    1,
+    "Salvage"
+   ],
+   [
+    1,
+    "Poppy, Paragon"
+   ],
+   [
+    1,
+    "The Ruination"
+   ],
+   [
+    1,
+    "Decree of Unity"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 3,
+  "player": "harryem",
+  "legendName": "Master Yi",
+  "legend": "Master Yi, Wuju Bladesman",
+  "champion": "Master Yi, Tempered",
+  "main": [
+   [
+    3,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    3,
+    "Ruin Runner"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    2,
+    "First Mate"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Trinity Force"
+   ],
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    1,
+    "Repulse"
+   ],
+   [
+    1,
+    "Alpha Strike"
+   ],
+   [
+    1,
+    "Onslaught"
+   ],
+   [
+    1,
+    "Rampage"
+   ],
+   [
+    1,
+    "Invigorating Bloom"
+   ],
+   [
+    1,
+    "Elnuk Herd"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    1,
+    "Irelia, Fervent"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Grove of the God-Willow"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Body Rune"
+   ],
+   [
+    5,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Irelia, Fervent"
+   ],
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Onslaught"
+   ],
+   [
+    1,
+    "Decree of Strength"
+   ],
+   [
+    1,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 4,
+  "player": "Papelito",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    1,
+    "Irelia, Fervent"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Reckless Innovator"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    2,
+    "Defy"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    2,
+    "Lonely Poro"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Flash"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ],
+   [
+    1,
+    "Fizz, Trickster"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Chaos Rune"
+   ],
+   [
+    5,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Adaptatron"
+   ],
+   [
+    2,
+    "Pyke, Returned"
+   ],
+   [
+    1,
+    "Defy"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 5,
+  "player": "Despokin",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Boots of Swiftness"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Reckless Innovator"
+   ],
+   [
+    2,
+    "Ride the Wind"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    2,
+    "Lonely Poro"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    2,
+    "Twilight Shroud"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Adaptatron"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Gust"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "An Offer You Can't Refuse"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 6,
+  "player": "Yakubay",
+  "legendName": "Fiora",
+  "legend": "Fiora, Grand Duelist",
+  "champion": "Fiora, Victorious",
+  "main": [
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    3,
+    "Elder Dragon"
+   ],
+   [
+    3,
+    "Shepherd's Heirloom"
+   ],
+   [
+    3,
+    "Sacrifice"
+   ],
+   [
+    3,
+    "Rift Herald"
+   ],
+   [
+    2,
+    "Riposte"
+   ],
+   [
+    2,
+    "Grim Resolve"
+   ],
+   [
+    2,
+    "Kinkou Initiate"
+   ],
+   [
+    2,
+    "Rampage"
+   ],
+   [
+    1,
+    "Hexdrinker"
+   ],
+   [
+    1,
+    "Portable Portal"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    3,
+    "Kayle, Justified"
+   ],
+   [
+    2,
+    "Poppy, Paragon"
+   ],
+   [
+    2,
+    "Mordekaiser, Dominating"
+   ],
+   [
+    1,
+    "Vi, Peacekeeper"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Amateur Recital"
+   ],
+   [
+    1,
+    "Risen Altar"
+   ]
+  ],
+  "runes": [
+   [
+    8,
+    "Body Rune"
+   ],
+   [
+    4,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Salvage"
+   ],
+   [
+    2,
+    "Repulse"
+   ],
+   [
+    1,
+    "Sabotage"
+   ],
+   [
+    1,
+    "Hexdrinker"
+   ],
+   [
+    1,
+    "Akshan, Mischievous"
+   ],
+   [
+    1,
+    "Riposte"
+   ],
+   [
+    1,
+    "Rampage"
+   ],
+   [
+    1,
+    "Decree of Strength"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 7,
+  "player": "Matt Zack",
+  "legendName": "Azir",
+  "legend": "Azir, Emperor of the Sands",
+  "champion": "Azir, Sovereign",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Hidden Blade"
+   ],
+   [
+    3,
+    "Doran's Shield"
+   ],
+   [
+    3,
+    "Brutalizer"
+   ],
+   [
+    3,
+    "Eye of the Herald"
+   ],
+   [
+    3,
+    "Guards!"
+   ],
+   [
+    3,
+    "B.F. Sword"
+   ],
+   [
+    3,
+    "Arise!"
+   ],
+   [
+    3,
+    "Soul Sword"
+   ],
+   [
+    2,
+    "Deathgrip"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    2,
+    "Hand Hammer"
+   ],
+   [
+    2,
+    "Battle Preparations"
+   ],
+   [
+    1,
+    "Vi, Peacekeeper"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Trifarian War Camp"
+   ],
+   [
+    1,
+    "Hall of Legends"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Calm Rune"
+   ],
+   [
+    5,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    3,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Salvage"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    1,
+    "Ashe, Focused"
+   ],
+   [
+    1,
+    "Vi, Peacekeeper"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 8,
+  "player": "Mishka",
+  "legendName": "Sett",
+  "legend": "Sett, The Boss",
+  "champion": "Sett, Kingpin",
+  "main": [
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Call to Glory"
+   ],
+   [
+    3,
+    "Showstopper"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    3,
+    "Irresistible Faefolk"
+   ],
+   [
+    3,
+    "Pillaged Armory"
+   ],
+   [
+    3,
+    "Trifarian Captain"
+   ],
+   [
+    2,
+    "First Mate"
+   ],
+   [
+    2,
+    "Sabotage"
+   ],
+   [
+    2,
+    "Rampage"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    1,
+    "Repulse"
+   ],
+   [
+    1,
+    "Stalwart Goatherd"
+   ],
+   [
+    3,
+    "Fiora, Victorious"
+   ],
+   [
+    3,
+    "Vi, Peacekeeper"
+   ],
+   [
+    2,
+    "Kayle, Justified"
+   ],
+   [
+    1,
+    "Rengar, Trophy Hunter"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Monastery of Hirana"
+   ],
+   [
+    1,
+    "Valley of Idols"
+   ],
+   [
+    1,
+    "Hunters' Circle"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Body Rune"
+   ],
+   [
+    5,
+    "Order Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Strength"
+   ],
+   [
+    2,
+    "Stalwart Goatherd"
+   ],
+   [
+    1,
+    "Unyielding Spirit"
+   ],
+   [
+    1,
+    "Sett, Brawler"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    1,
+    "Repulse"
+   ],
+   [
+    1,
+    "Avalanche"
+   ],
+   [
+    1,
+    "Dockside Lock-Up"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 9,
+  "player": "dante",
+  "legendName": "Vex",
+  "legend": "Vex, Gloomist",
+  "champion": "Vex, Apathetic",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    3,
+    "Steel Paws"
+   ],
+   [
+    3,
+    "Astral Heron"
+   ],
+   [
+    3,
+    "Tornado Warrior"
+   ],
+   [
+    3,
+    "Life from Stone"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "Vilemaw"
+   ],
+   [
+    2,
+    "Baron Nashor"
+   ],
+   [
+    2,
+    "Gutter Guardian"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Kharox"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Startipped Peak"
+   ],
+   [
+    1,
+    "Bandle Scouts' Academy"
+   ],
+   [
+    1,
+    "Rakelstake"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Chaos Rune"
+   ],
+   [
+    5,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Hush"
+   ],
+   [
+    2,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Last Rites"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "Kharox"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 10,
+  "player": "MVG KhủngLongXinhXắn",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Tideturner"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Astral Heron"
+   ],
+   [
+    3,
+    "Reckless Innovator"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Bedeviling Stranger"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    1,
+    "Ride the Wind"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Battle Preparations"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "An Offer You Can't Refuse"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Abandon"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 11,
+  "player": "alygu",
+  "legendName": "Nasus",
+  "legend": "Nasus, Curator of the Sands",
+  "champion": "Nasus, Ascended",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Find Your Center"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    3,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Temporal Breach"
+   ],
+   [
+    3,
+    "The Empyrean"
+   ],
+   [
+    2,
+    "Stupefy"
+   ],
+   [
+    2,
+    "Lonely Poro"
+   ],
+   [
+    2,
+    "Bellows Breath"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    1,
+    "Charm"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Tasty Faefolk"
+   ],
+   [
+    1,
+    "Time Warp"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Life from Stone"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Sigil of the Storm"
+   ],
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Rockfall Path"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    1,
+    "Charm"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Bellows Breath"
+   ],
+   [
+    1,
+    "Vilemaw"
+   ],
+   [
+    1,
+    "Sprite Queen"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 12,
+  "player": "Phenixlouis",
+  "legendName": "Lillia",
+  "legend": "Lillia, Bashful Bloom",
+  "champion": "Lillia, Fae Fawn",
+  "main": [
+   [
+    1,
+    "Lillia, Fae Fawn"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Mask of Foresight"
+   ],
+   [
+    3,
+    "Stupefy"
+   ],
+   [
+    3,
+    "Ravenbloom Student"
+   ],
+   [
+    3,
+    "Sprite Burst"
+   ],
+   [
+    3,
+    "Sprite Fountain"
+   ],
+   [
+    3,
+    "Smoke and Mirrors"
+   ],
+   [
+    3,
+    "Battle Preparations"
+   ],
+   [
+    2,
+    "Charm"
+   ],
+   [
+    2,
+    "Defy"
+   ],
+   [
+    2,
+    "En Garde"
+   ],
+   [
+    2,
+    "Lonely Poro"
+   ],
+   [
+    2,
+    "Brutalizer"
+   ],
+   [
+    2,
+    "Life from Stone"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Seat of Power"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ],
+   [
+    1,
+    "Dusk Rose Lab"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Calm Rune"
+   ],
+   [
+    5,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Defy"
+   ],
+   [
+    1,
+    "Thousand-Tailed Watcher"
+   ],
+   [
+    1,
+    "Janna, Savior"
+   ],
+   [
+    1,
+    "Lilting Lullaby"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Decree of Focus"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 13,
+  "player": "NRW Ghosterdriver",
+  "legendName": "Master Yi",
+  "legend": "Master Yi, Wuju Bladesman",
+  "champion": "Master Yi, Tempered",
+  "main": [
+   [
+    3,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Pit Rookie"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Punch First"
+   ],
+   [
+    2,
+    "En Garde"
+   ],
+   [
+    2,
+    "Ruin Runner"
+   ],
+   [
+    2,
+    "Scuttle Crab"
+   ],
+   [
+    1,
+    "First Mate"
+   ],
+   [
+    1,
+    "Trinity Force"
+   ],
+   [
+    1,
+    "Back Off"
+   ],
+   [
+    1,
+    "Alpha Strike"
+   ],
+   [
+    1,
+    "Steel Paws"
+   ],
+   [
+    1,
+    "Onslaught"
+   ],
+   [
+    1,
+    "Rampage"
+   ],
+   [
+    1,
+    "Invigorating Bloom"
+   ],
+   [
+    1,
+    "Elnuk Herd"
+   ],
+   [
+    1,
+    "Portable Portal"
+   ],
+   [
+    3,
+    "Rengar, Trophy Hunter"
+   ],
+   [
+    2,
+    "Irelia, Fervent"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Grove of the God-Willow"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    7,
+    "Body Rune"
+   ],
+   [
+    5,
+    "Calm Rune"
+   ]
+  ],
+  "side": [
+   [
+    3,
+    "Stalwart Goatherd"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Unyielding Spirit"
+   ],
+   [
+    1,
+    "Ruin Runner"
+   ],
+   [
+    1,
+    "Hunker Down"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Graves, Blasting Through"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 14,
+  "player": "Thingol",
+  "legendName": "Ornn",
+  "legend": "Ornn, Fire Below the Mountain",
+  "champion": "Ornn, Blacksmith",
+  "main": [
+   [
+    3,
+    "Charm"
+   ],
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Seal of Focus"
+   ],
+   [
+    3,
+    "Pit Crew"
+   ],
+   [
+    3,
+    "Lonely Poro"
+   ],
+   [
+    3,
+    "Poro Snax"
+   ],
+   [
+    3,
+    "Sterak's Gage"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Sprite Fountain"
+   ],
+   [
+    3,
+    "Patched Porobot"
+   ],
+   [
+    2,
+    "Mask of Foresight"
+   ],
+   [
+    2,
+    "Brutalizer"
+   ],
+   [
+    2,
+    "Guardian Angel"
+   ],
+   [
+    1,
+    "Aspiring Engineer"
+   ],
+   [
+    1,
+    "Cloth Armor"
+   ],
+   [
+    1,
+    "Command: Attack"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Ornn's Forge"
+   ],
+   [
+    1,
+    "Seat of Power"
+   ],
+   [
+    1,
+    "Veiled Temple"
+   ]
+  ],
+  "runes": [
+   [
+    9,
+    "Calm Rune"
+   ],
+   [
+    3,
+    "Mind Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Decree of Insight"
+   ],
+   [
+    1,
+    "Unchecked Power"
+   ],
+   [
+    1,
+    "Sprite Burst"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    1,
+    "Orianna, Exquisite"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 15,
+  "player": "Yukiisbad",
+  "legendName": "Vex",
+  "legend": "Vex, Gloomist",
+  "champion": "Vex, Apathetic",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Sneaky Deckhand"
+   ],
+   [
+    3,
+    "Steel Paws"
+   ],
+   [
+    3,
+    "Tornado Warrior"
+   ],
+   [
+    3,
+    "Bedeviling Stranger"
+   ],
+   [
+    2,
+    "Discipline"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Boots of Swiftness"
+   ],
+   [
+    2,
+    "Switcheroo"
+   ],
+   [
+    2,
+    "Back Off"
+   ],
+   [
+    2,
+    "Astral Heron"
+   ],
+   [
+    2,
+    "The Good Stuff"
+   ],
+   [
+    1,
+    "Rebuke"
+   ],
+   [
+    1,
+    "Emperor's Divide"
+   ],
+   [
+    1,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    1,
+    "Kharox"
+   ],
+   [
+    1,
+    "Hush"
+   ],
+   [
+    2,
+    "Evelynn, Entrancing"
+   ],
+   [
+    1,
+    "Pyke, Returned"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Startipped Peak"
+   ],
+   [
+    1,
+    "Hunters' Circle"
+   ],
+   [
+    1,
+    "Rakelstake"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    2,
+    "Tomb-Raider Barbara"
+   ],
+   [
+    2,
+    "Decree of Focus"
+   ],
+   [
+    1,
+    "Blitzcrank, Impassive"
+   ],
+   [
+    1,
+    "Tianna Crownguard"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Vex, Apathetic"
+   ],
+   [
+    1,
+    "Kharox"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ },
+ {
+  "place": 16,
+  "player": "niceboy7thst",
+  "legendName": "Irelia",
+  "legend": "Irelia, Blade Dancer",
+  "champion": "Irelia, Fervent",
+  "main": [
+   [
+    3,
+    "Defy"
+   ],
+   [
+    3,
+    "Discipline"
+   ],
+   [
+    3,
+    "Guardian Angel"
+   ],
+   [
+    3,
+    "Boots of Swiftness"
+   ],
+   [
+    3,
+    "Defiant Dance"
+   ],
+   [
+    3,
+    "Scuttle Crab"
+   ],
+   [
+    3,
+    "Battle Preparations"
+   ],
+   [
+    3,
+    "The Good Stuff"
+   ],
+   [
+    2,
+    "Gust"
+   ],
+   [
+    2,
+    "Ride the Wind"
+   ],
+   [
+    2,
+    "Tideturner"
+   ],
+   [
+    1,
+    "En Garde"
+   ],
+   [
+    1,
+    "Hard Bargain"
+   ],
+   [
+    1,
+    "Edge of Night"
+   ],
+   [
+    1,
+    "Star-Crossed"
+   ],
+   [
+    1,
+    "Twilight Shroud"
+   ],
+   [
+    2,
+    "Vex, Apathetic"
+   ],
+   [
+    2,
+    "Orianna, Exquisite"
+   ]
+  ],
+  "bf": [
+   [
+    1,
+    "Targon's Peak"
+   ],
+   [
+    1,
+    "Sunken Temple"
+   ],
+   [
+    1,
+    "Abandoned Hall"
+   ]
+  ],
+  "runes": [
+   [
+    6,
+    "Calm Rune"
+   ],
+   [
+    6,
+    "Chaos Rune"
+   ]
+  ],
+  "side": [
+   [
+    3,
+    "Decree of Focus"
+   ],
+   [
+    2,
+    "Adaptatron"
+   ],
+   [
+    1,
+    "Not So Fast"
+   ],
+   [
+    1,
+    "Draven, Audacious"
+   ],
+   [
+    1,
+    "Baron Nashor"
+   ],
+   [
+    1,
+    "Akali, Silent"
+   ],
+   [
+    1,
+    "Hush"
+   ]
+  ],
+  "event": "$9K Anniversary, online auf Rift Atlas",
+  "players": 171,
+  "date": "2026-11-29",
+  "source": "runesandrift.com",
+  "group": "Runes & Rift $9K Anniversary 2026",
+  "weight": 1.5
+ }
+]

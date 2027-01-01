@@ -5,7 +5,7 @@ import { buildGuide } from './guide.js';
 import { isBanned, BANNED, BANNED_AS_OF } from './banlist.js';
 import { SECTIONS, KEYWORDS, keywordsIn } from './rules.js';
 
-const KEY = { coll: 'rb.collection.v1', meta: 'rb.metadecks.v1', friends: 'rb.friends.v1', deckView: 'rb.deckview.v1', pins: 'rb.pins.v1', trash: 'rb.metatrash.v1' };
+const KEY = { coll: 'rb.collection.v1', meta: 'rb.metadecks.v1', friends: 'rb.friends.v1', deckView: 'rb.deckview.v1', pins: 'rb.pins.v1', trash: 'rb.metatrash.v1', favs: 'rb.favs.v1' };
 const DOMAINS = ['calm', 'mind', 'body', 'fury', 'order', 'chaos', 'colorless'];
 
 const state = {
@@ -48,7 +48,7 @@ function applyCollection(text, persist = true) {
   const { owned, unmatched } = buildInventory(state.db, entries);
   state.inv = { owned };
   state.unmatched = unmatched;
-  state.decks = state.imported = state.lists = state.events = null;                       // wird beim Öffnen des Deck-Tabs berechnet
+  state.decks = state.imported = state.lists = state.events = state.variants = null;                       // wird beim Öffnen des Deck-Tabs berechnet
   state.parseErrors = errors;
   if (persist) store(KEY.coll, text);
   renderHead();
@@ -99,9 +99,10 @@ function listDecks() {
     const legend = state.db.byName.get(m.legendKey);
     const main = [...m.cards].map(([k, count]) => ({ card: state.db.byName.get(k), count })).filter(x => x.card);
     try {
-      const d = evaluateList(state.inv, legend, { name: m.name, main }, state.db.cards, state.community, meta);
+      const d = evaluateList(state.inv, legend, { name: m.name, main, ...listExtras(m.builtin) }, state.db.cards, state.community, meta);
       d.listDeck = { id: listId(m.name), name: m.name, missing: d.imported.missing, kind: m.community ? 'Community-Liste' : 'Turnierliste', banned: bannedIn(main),
-        info: m.community ? `Piltover Archive, Stand ${comDate}` : `${m.builtin?.placement ?? ''} · ${m.builtin?.date ?? ''} · ${m.builtin?.source ?? ''}` };
+        info: m.community ? `Piltover Archive, Stand ${comDate}` : `${m.builtin?.placement ?? ''} · ${m.builtin?.date ?? ''} · ${m.builtin?.source ?? ''}`,
+        group: m.builtin?.group ?? null, placement: parseInt(m.builtin?.placement) || 99, player: /\(([^)]+)\)/.exec(m.builtin?.event ?? '')?.[1] ?? '' };
       delete d.imported;
       return d;
     } catch (err) { console.warn('Liste nicht auswertbar:', m.name, err); return null; }
@@ -119,7 +120,7 @@ function eventDecks() {
     const legend = state.db.byName.get(m.legendKey);
     const main = [...m.cards].map(([k, count]) => ({ card: state.db.byName.get(k), count })).filter(x => x.card);
     try {
-      const d = evaluateList(state.inv, legend, { name: m.name, main }, state.db.cards, state.community, meta);
+      const d = evaluateList(state.inv, legend, { name: m.name, main, ...listExtras(m.builtin) }, state.db.cards, state.community, meta);
       const b = m.builtin;
       d.listDeck = { id: listId(m.name), name: m.name, missing: d.imported.missing, kind: 'Turnierliste', banned: bannedIn(main),
         info: `${b.placement} · ${b.date} · ${b.source}`, group: b.group, placement: parseInt(b.placement) || 99,
@@ -134,7 +135,8 @@ function eventDecks() {
 /** Gebannte Karten einer Liste als „3× Name“ (Liste = Paare [Karte, Anzahl]). */
 const bannedIn = main => main.filter(x => x.card && isBanned(x.card)).map(x => `${x.count}× ${cname(x.card)}`);
 const banDate = () => new Date(BANNED_AS_OF).toLocaleDateString('de-DE');
-const listById = id => listDecks().find(d => d.listDeck.id === id) ?? eventDecks().find(d => d.listDeck.id === id);
+const listById = id => listDecks().find(d => d.listDeck.id === id) ?? eventDecks().find(d => d.listDeck.id === id)
+  ?? (id.startsWith('cons:') ? variantsOf(id.slice(5))?.consensus : [...(state.variants?.values() ?? [])].flatMap(v => v.lists).find(d => d.listDeck.id === id)) ?? null;
 /** Nachbau einer Liste mit deiner Sammlung (bei automatisch gebauten Decks: das Deck selbst). */
 const buildCache = new WeakMap();
 function buildOf(d) {
@@ -251,6 +253,16 @@ function communityMeta() {
   }).filter(Boolean);
 }
 
+/** Schlachtfelder, Runen und Sideboard einer mitgelieferten Liste (nur neuere Listen haben sie). */
+function listExtras(b) {
+  const card = n => state.db.byName.get(String(n).toLowerCase());
+  const rows = xs => (xs ?? []).map(([n, c]) => ({ card: card(n), count: c })).filter(x => x.card);
+  return {
+    battlefields: (b?.battlefields ?? []).map(card).filter(Boolean),
+    runes: rows(b?.runes),
+    side: rows(b?.side),
+  };
+}
 function tournamentMeta() {
   if (!state.meta) return [];
   return state.meta.decks.map(d => {
@@ -452,8 +464,195 @@ const fold = (title, html, open = false) => (html && html.trim()
 
 /** Umschalter oben im Decks-Tab: deine Decks oder die Top-Decks der Turniere. */
 const deckModeBar = () => `<div class="seg" style="margin-bottom:14px">
-  <button class="btn sm ${state.deckMode !== 'events' ? 'primary' : ''}" data-deckmode="mine">Deine Decks</button>
+  <button class="btn sm ${!['events', 'favs'].includes(state.deckMode) ? 'primary' : ''}" data-deckmode="mine">Deine Decks</button>
+  <button class="btn sm ${state.deckMode === 'favs' ? 'primary' : ''}" data-deckmode="favs">⭐ Favoriten</button>
   <button class="btn sm ${state.deckMode === 'events' ? 'primary' : ''}" data-deckmode="events">🏆 Turniere</button></div>`;
+
+/* ---------- Favoriten: Lieblings-Legenden mit allen Varianten und Konsens-Vorschlag ---------- */
+const favs = () => read(KEY.favs, []);
+const favButton = k => `<button class="btn sm${favs().includes(k) ? ' primary' : ''}" data-fav="${esc(k)}">${favs().includes(k) ? '⭐ Favorit' : '☆ Als Favorit'}</button>`;
+const eraOf = m => m.builtin?.era ?? (m.community ? 'Community' : 'Vendetta');
+const ERA_LABEL = { 'Post-Bann': 'nach dem Bann', Radiance: 'Radiance, vor dem Bann', Vendetta: 'Vendetta (altes Set)', Community: 'Community' };
+const ERA_RANK = { 'Post-Bann': 0, Community: 1, Radiance: 2, Vendetta: 3 };
+
+/**
+ * Alle Listen einer Legende (Turnierlisten jeder Zeit + Community-Kernliste), bewertet
+ * mit deiner Sammlung, dazu Kern-/Flex-Karten und ein Konsens-Vorschlag.
+ * Grundlage für Kern/Flex/Vorschlag sind die neuesten Listen: nach dem Bann, sonst
+ * Radiance, sonst alle.
+ */
+function variantsOf(legendKey) {
+  state.variants ??= new Map();
+  if (state.variants.has(legendKey)) return state.variants.get(legendKey);
+  const legend = state.db.byName.get(legendKey);
+  if (!legend) return null;
+  const meta = metaDecks();
+  const sources = builtinMeta().filter(m => m.legendKey === legendKey);
+  const lists = sources.map(m => {
+    const main = [...m.cards].map(([k, count]) => ({ card: state.db.byName.get(k), count })).filter(x => x.card);
+    try {
+      const d = evaluateList(state.inv, legend, { name: m.name, main, ...listExtras(m.builtin) }, state.db.cards, state.community, meta);
+      const b = m.builtin;
+      d.listDeck = { id: listId(m.name), name: m.name, missing: d.imported.missing, kind: m.community ? 'Community-Liste' : 'Turnierliste',
+        banned: bannedIn(main), era: eraOf(m), weight: m.weight,
+        info: m.community ? 'Piltover Archive' : `${b.placement} · ${b.date} · ${b.source}`,
+        group: b?.group ?? null, placement: parseInt(b?.placement) || 99, player: /\(([^)]+)\)/.exec(b?.event ?? '')?.[1] ?? '',
+        event: b?.event?.replace(/\s*\([^)]*\)/, '').split(' – ')[0] ?? 'Community-Kernliste', date: b?.date ?? '' };
+      delete d.imported;
+      return d;
+    } catch (err) { console.warn('Variante nicht auswertbar:', m.name, err); return null; }
+  }).filter(Boolean)
+    .sort((a, b) => (ERA_RANK[a.listDeck.era] - ERA_RANK[b.listDeck.era]) || b.listDeck.date.localeCompare(a.listDeck.date) || a.listDeck.placement - b.listDeck.placement);
+  const tourn = lists.filter(d => d.listDeck.kind === 'Turnierliste');
+  const base = ['Post-Bann', 'Radiance'].map(e => tourn.filter(d => d.listDeck.era === e)).find(x => x.length >= 2)
+    ?? (tourn.length ? tourn : lists);
+  const v = { legend, lists, base, ...cardStats(base) };
+  v.consensus = base.length >= 2 ? consensusDeck(legend, v) : null;
+  state.variants.set(legendKey, v);
+  return v;
+}
+
+/** Wie oft steckt jede Karte in den Listen (Anteil, Ø Kopien) – Haupt- und Side Deck. */
+function cardStats(base) {
+  const count = (pick) => {
+    const m = new Map();
+    for (const d of base) for (const x of pick(d)) {
+      const e = m.get(key(x.card)) ?? { card: x.card, lists: 0, copies: 0 };
+      e.lists += 1; e.copies += x.count; m.set(key(x.card), e);
+    }
+    return [...m.values()].map(e => ({ ...e, share: e.lists / base.length, avg: e.copies / e.lists }))
+      .sort((a, b) => b.share - a.share || b.avg - a.avg);
+  };
+  const bf = new Map();
+  for (const d of base) for (const b of d.battlefields) if (!b.auto) bf.set(key(b.card), { card: b.card, n: (bf.get(key(b.card))?.n ?? 0) + 1 });
+  const runes = new Map();
+  for (const d of base) if (!d.runes[0]?.auto) for (const r of d.runes) runes.set(key(r.card), { card: r.card, n: (runes.get(key(r.card))?.n ?? 0) + r.count });
+  return { main: count(d => d.main), side: count(d => d.side ?? []), bfs: [...bf.values()].sort((a, b) => b.n - a.n),
+    runeTotals: [...runes.values()].sort((a, b) => b.n - a.n) };
+}
+
+/**
+ * Konsens-Vorschlag: die Karten, die die meisten Listen spielen, in ihrer üblichen
+ * Kopienzahl, bis 40 – plus die häufigsten Schlachtfelder, Runen im Durchschnitts-
+ * verhältnis und ein Side Deck aus den häufigsten Sideboard-Karten.
+ */
+function consensusDeck(legend, v) {
+  const main = [], used = new Map();
+  let total = 0;
+  const champName = championOf(legend, state.db.cards);
+  const isChamp = c => c.type === 'unit' && c.name === champName && c.subtitle;
+  const add = (card, n) => { n = Math.min(n, 3 - (used.get(key(card)) ?? 0), 40 - total); if (n <= 0) return;
+    const hit = main.find(m => key(m.card) === key(card)); if (hit) hit.count += n; else main.push({ card, count: n });
+    used.set(key(card), (used.get(key(card)) ?? 0) + n); total += n; };
+  const champ = v.main.find(e => isChamp(e.card) && !isBanned(e.card));
+  if (champ) add(champ.card, 1);
+  for (const e of v.main) if (!isBanned(e.card) && total < 40) add(e.card, Math.max(1, Math.round(e.avg)) - (e === champ ? 1 : 0));
+  const battlefields = v.bfs.filter(b => !isBanned(b.card)).slice(0, 3).map(b => b.card);
+  const sum = v.runeTotals.reduce((s, r) => s + r.n, 0);
+  let runes = v.runeTotals.map(r => ({ card: r.card, count: Math.round(12 * r.n / Math.max(sum, 1)) })).filter(r => r.count > 0);
+  const rs = runes.reduce((s, r) => s + r.count, 0);
+  if (runes.length && rs !== 12) runes[0].count += 12 - rs;
+  const side = []; let sideN = 0;
+  for (const e of v.side) {
+    if (isBanned(e.card) || sideN >= RULES.SIDE) continue;
+    const n = Math.min(Math.max(1, Math.round(e.avg)), 3 - (used.get(key(e.card)) ?? 0), RULES.SIDE - sideN);
+    if (n > 0) { side.push({ card: e.card, count: n }); sideN += n; used.set(key(e.card), (used.get(key(e.card)) ?? 0) + n); }
+  }
+  const name = `Vorschlag: ${champName ?? ''} – ${legend.name} (Konsens aus ${v.base.length} Listen)`.replace(': –', ':');
+  const d = evaluateList(state.inv, legend, { name, main, battlefields, runes, side }, state.db.cards, state.community, metaDecks());
+  d.listDeck = { id: 'cons:' + key(legend), name, missing: d.imported.missing, kind: 'Vorschlag', banned: [],
+    info: `Konsens aus ${v.base.length} Listen (${ERA_LABEL[v.base[0]?.listDeck.era] ?? ''})`, era: 'Vorschlag' };
+  delete d.imported;
+  return d;
+}
+
+/** Unterschied einer Variante zum Vorschlag: „+2 X · −1 Y“ (die größten Abweichungen). */
+function diffToConsensus(d, cons) {
+  if (!cons) return '';
+  const a = new Map(cons.main.map(m => [key(m.card), m])), b = new Map(d.main.map(m => [key(m.card), m]));
+  const out = [];
+  for (const [k, m] of b) { const n = m.count - (a.get(k)?.count ?? 0); if (n > 0) out.push([n, `+${n} ${cname(m.card)}`]); }
+  for (const [k, m] of a) { const n = m.count - (b.get(k)?.count ?? 0); if (n > 0) out.push([n, `−${n} ${cname(m.card)}`]); }
+  return out.sort((x, y) => y[0] - x[0]).slice(0, 5).map(x => x[1]).join(' · ') || 'wie der Vorschlag';
+}
+
+function viewFavs() {
+  const f = favs();
+  const all = [...new Set(builtinMeta().map(m => m.legendKey))].map(k => state.db.byName.get(k)).filter(Boolean);
+  const tier = L => state.meta?.tiers?.legends?.[L.fullName ?? L.name] ?? 9;
+  const label = L => `${championOf(L, state.db.cards) ?? ''} – ${L.name}`.replace(/^ – /, '');
+  const picker = all.filter(L => !f.includes(key(L))).sort((a, b) => tier(a) - tier(b) || label(a).localeCompare(label(b)));
+  const quick = picker.filter(L => tier(L) === 1);
+  const add = `<div class="row" style="gap:6px;margin:8px 0 14px">
+      <select id="favPick" style="flex:1;min-width:0">${picker.map(L => `<option value="${esc(key(L))}">${esc(label(L))}${tier(L) < 9 ? ` · Tier ${tier(L)}` : ''}${state.inv.owned.has(key(L)) ? ' · hast du' : ''}</option>`).join('')}</select>
+      <button class="btn sm primary" id="favAdd">☆ Hinzufügen</button></div>`;
+  const head = `${deckModeBar()}<h2>⭐ Favoriten</h2>
+    <p class="sub">Deine Lieblings-Legenden mit allen Varianten aus Turnieren und Community, was alle Listen gemeinsam spielen
+      (Kern) und worin sie sich unterscheiden (Flex) – und ein <b>Vorschlag</b>, der die häufigsten Karten zu einer Liste zusammenführt.</p>`;
+  if (!f.length) return `${head}<div class="empty">Noch keine Favoriten. Wähle eine Legende – oder tippe in einem Deck auf „☆ Als Favorit“.</div>
+    ${add}${quick.length ? `<p class="sub" style="margin:0 0 6px">Aktuell Tier 1:</p><div class="row" style="gap:6px;flex-wrap:wrap">${quick.map(L =>
+      `<button class="btn sm" data-fav="${esc(key(L))}">☆ ${esc(label(L))}</button>`).join('')}</div>` : ''}`;
+  return `${head}${add}<div class="decklist">${f.map(k => favCard(k)).join('')}</div>`;
+}
+
+function favCard(k) {
+  const v = variantsOf(k);
+  if (!v) return '';
+  const L = v.legend, open = state.favOpen === k;
+  const champ = championOf(L, state.db.cards);
+  const t = state.meta?.tiers?.legends?.[L.fullName ?? L.name];
+  const owned = state.inv.owned.has(k);
+  const post = v.lists.filter(d => d.listDeck.era === 'Post-Bann').length;
+  const headHtml = `<div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div class="t">${esc(champ ? `${champ} – ${L.name}` : L.name)}</div>
+        <div class="m">${dots((L.domains ?? []).filter(x => x !== 'colorless'))} ${v.lists.length} Varianten${post ? ` · ${post} nach dem Bann` : ''}</div></div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+        ${t ? `<span class="badge tier t${t}">Tier ${t}</span>` : ''}
+        ${owned ? '' : '<span class="badge bad">Legende fehlt dir</span>'}
+      </div></div>`;
+  if (!open) return `<div class="deckcard" style="cursor:default">${headHtml}
+    <div class="row" style="gap:6px;margin-top:10px"><button class="btn sm primary" data-favopen="${esc(k)}">Varianten ansehen</button>
+      <button class="btn sm" data-fav="${esc(k)}">Entfernen</button></div></div>`;
+  const C = v.consensus;
+  const mark = e => { const own = ownedQty(key(e.card)); const need = Math.max(1, Math.round(e.avg));
+    return own >= need ? '' : ` <small class="warn">du hast ${own}</small>`; };
+  const statRow = e => `<div class="line"${cv(e.card)}><span class="c">${String(Math.round(e.avg * 10) / 10).replace('.', ',')}×</span>
+    <span class="n">${esc(cname(e.card))}${isBanned(e.card) ? ' <small class="warn">⛔ gebannt</small>' : mark(e)}</span>
+    <span class="e">in ${pct(e.share, 1)}%</span></div>`;
+  const core = v.main.filter(e => e.share >= 0.75), flex = v.main.filter(e => e.share < 0.75 && e.share >= 0.25);
+  const rare = v.main.filter(e => e.share < 0.25);
+  const sideCore = v.side.filter(e => e.share >= 0.4);
+  const varRow = d => `<button class="deckcard" data-openlist="${esc(d.listDeck.id)}" style="margin:0">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><div class="t" style="font-size:15px">${d.listDeck.kind === 'Turnierliste' ? `${d.listDeck.placement < 99 ? d.listDeck.placement + '. ' : ''}${esc(d.listDeck.event)}` : esc(d.listDeck.kind)}</div>
+          <div class="m">${esc([d.listDeck.player, d.listDeck.date].filter(Boolean).join(' · '))}</div>
+          ${C ? `<div class="m" style="margin-top:4px"><small>${esc(diffToConsensus(d, C))}</small></div>` : ''}</div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="badge${d.listDeck.era === 'Post-Bann' ? ' ok' : ''}">${esc(ERA_LABEL[d.listDeck.era] ?? d.listDeck.era)}</span>
+          <span class="badge ${d.metaRef.owned >= 0.9 ? 'ok' : d.metaRef.owned >= 0.6 ? 'warn' : 'bad'}">du besitzt ${pct(d.metaRef.owned, 1)}%</span>
+          ${d.side?.length ? `<span class="badge">Side ${d.side.reduce((s, m) => s + m.count, 0)}</span>` : ''}
+          ${d.listDeck.banned.length ? `<span class="badge bad">⛔ ${d.listDeck.banned.length} gebannt</span>` : ''}
+        </div></div></button>`;
+  const groups = ['Post-Bann', 'Community', 'Radiance', 'Vendetta'].map(e => [e, v.lists.filter(d => d.listDeck.era === e)]).filter(([, xs]) => xs.length);
+  return `<div class="deckcard" style="cursor:default">${headHtml}
+    <div class="row" style="gap:6px;margin:10px 0"><button class="btn sm" data-favopen="${esc(k)}">Zuklappen</button>
+      <button class="btn sm" data-fav="${esc(k)}">Entfernen</button></div>
+    ${C ? `<button class="deckcard" data-openlist="${esc(C.listDeck.id)}" style="margin:0 0 10px;border-color:var(--accent)">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div><div class="t" style="font-size:15px">💡 Vorschlag: Konsens-Liste</div>
+            <div class="m">Die häufigsten Karten aus ${v.base.length} Listen (${esc(ERA_LABEL[v.base[0].listDeck.era] ?? '')}), 40 Karten${C.side?.length ? ` + Side Deck ${C.side.reduce((s, m) => s + m.count, 0)}` : ''}.
+              Antippen: Liste, Nachbau mit deiner Sammlung, Kopieren, anpinnen.</div></div>
+          <span class="badge ${C.metaRef.owned >= 0.9 ? 'ok' : C.metaRef.owned >= 0.6 ? 'warn' : 'bad'}">du besitzt ${pct(C.metaRef.owned, 1)}%</span>
+        </div></button>` : ''}
+    ${fold(`Kern · ${core.length} Karten, die fast alle Listen spielen`, `<div class="lines">${core.map(statRow).join('')}</div>`, true)}
+    ${fold(`Flex · ${flex.length} Karten, bei denen sich die Varianten unterscheiden`, `<div class="lines">${flex.map(statRow).join('')}</div>`)}
+    ${rare.length ? fold(`Einzelne Ideen · ${rare.length} Karten in wenigen Listen`, `<div class="lines">${rare.map(statRow).join('')}</div>`) : ''}
+    ${sideCore.length ? fold(`Side Deck · häufig im Sideboard`, `<div class="lines">${sideCore.map(statRow).join('')}</div>`) : ''}
+    <p class="sub" style="margin:6px 0">Kern, Flex und Vorschlag beruhen auf ${v.base.length} Listen (${esc(ERA_LABEL[v.base[0]?.listDeck.era] ?? '')}). „in 75%“ = so viele der Listen spielen die Karte, Zahl vorn = übliche Kopien.</p>
+    ${groups.map(([e, xs]) => fold(`${esc(ERA_LABEL[e])} · ${xs.length} ${xs.length === 1 ? 'Liste' : 'Listen'}`,
+      `<div class="decklist" style="gap:8px">${xs.map(varRow).join('')}</div>`, e === groups[0][0])).join('')}
+  </div>`;
+}
 
 /** Turnier-Reiter: Top-Decks eines Turniers nach Platz, jedes zum Öffnen wie ein Deck. */
 function viewEvents() {
@@ -496,6 +695,7 @@ function viewDecks() {
   const openL = state.openList && listById(state.openList);
   if (openL) return viewDeckDetail(openL);
   if (state.deckMode === 'events') return viewEvents();
+  if (state.deckMode === 'favs') return viewFavs();
   if (state.deckIdx != null && list[state.deckIdx]) return viewDeckDetail(list[state.deckIdx]);
   if (!list.length) return `<h2>Decks</h2><div class="empty">Keine Legende in der Sammlung – ohne Legende lässt sich kein Deck bauen.</div>`;
 
@@ -580,8 +780,9 @@ function viewDeckDetail(d) {
         <button class="btn sm" data-pinlist="${esc(M.listDeck.id)}" data-status="spiele">📌 Spiele ich (diese Fassung)</button>`
         : `<button class="btn sm" data-pinimp="${esc(M.imported.id)}" data-status="baue">🔧 Baue ich (diese Fassung)</button>`}</div>`}`;
   return `
-    <div class="row" style="margin-bottom:14px">${d.listDeck ? `<button class="btn sm" id="backMeta">${state.view === 'decks' ? '← Turnier' : '← Meta-Decks'}</button>`
-      : '<button class="btn sm" id="backDecks">← Alle Decks</button>'}</div>
+    <div class="row" style="margin-bottom:14px;gap:6px">${d.listDeck ? `<button class="btn sm" id="backMeta">${state.view !== 'decks' ? '← Meta-Decks' : state.deckMode === 'favs' ? '← Favoriten' : '← Turnier'}</button>`
+      : '<button class="btn sm" id="backDecks">← Alle Decks</button>'}
+      ${favButton(key(d.legend))}</div>
     <h2>${esc(d.listDeck?.group ? `${d.listDeck.placement}. ${deckTitle(d)}` : L ? L.name : deckTitle(d))} <span class="badge ${d.complete ? 'ok' : 'warn'}">${d.complete ? 'komplett spielbar' : L ? `dir fehlen ${L.missing} Karten` : 'unvollständig'}</span></h2>
     ${d.imported ? `<div class="row" style="margin:-4px 0 10px;gap:8px"><span class="badge imp">importiert</span>
       <button class="btn sm" data-renmeta="${esc(d.imported.id)}">✏️ Namen ändern</button>
@@ -1519,6 +1720,14 @@ document.addEventListener('click', async e => {
   if (t.dataset.openlist) { state.openList = t.dataset.openlist; window.scrollTo(0, 0); return render(); }
   if (t.dataset.deckmode) { state.deckMode = t.dataset.deckmode; state.openList = null; state.deckIdx = null; return render(); }
   if (t.dataset.eventgroup) { state.eventGroup = t.dataset.eventgroup; return render(); }
+  if (t.dataset.fav) {
+    const k = t.dataset.fav, f = favs();
+    store(KEY.favs, f.includes(k) ? f.filter(x => x !== k) : [...f, k]);
+    if (!f.includes(k)) state.favOpen = k;
+    return render();
+  }
+  if (t.dataset.favopen) { state.favOpen = state.favOpen === t.dataset.favopen ? null : t.dataset.favopen; return render(); }
+  if (t.id === 'favAdd') { const k = $('#favPick')?.value; if (k && !favs().includes(k)) { store(KEY.favs, [...favs(), k]); state.favOpen = k; } return render(); }
   if (t.id === 'backMeta') { state.openList = null; return render(); }
   if (t.dataset.pinlist) {
     const d = listById(t.dataset.pinlist);
@@ -1561,7 +1770,7 @@ document.addEventListener('click', async e => {
   }
   if (t.id === 'clearColl') {
     localStorage.removeItem(KEY.coll);
-    state.entries = []; state.inv = { owned: new Map() }; state.decks = state.imported = state.lists = state.events = null; state.unmatched = [];
+    state.entries = []; state.inv = { owned: new Map() }; state.decks = state.imported = state.lists = state.events = state.variants = null; state.unmatched = [];
     renderHead(); return render();
   }
   if (t.id === 'copyDeck') return copy(deckToText(detailDeck()), t);
@@ -1612,7 +1821,7 @@ document.addEventListener('click', async e => {
       ${cnt} Hauptdeck-Karten${parsed.side.length ? `, Side Deck ${parsed.side.reduce((s, m) => s + m.count, 0)} Karten` : ''}${parsed.unknown.length ? `, <b>${parsed.unknown.length} Zeile(n) nicht erkannt:</b> ${parsed.unknown.slice(0, 5).map(esc).join(' · ')}` : ''}.`;
     const own = $('#metaOwn').checked;
     store(KEY.meta, [...read(KEY.meta, []), { id: String(Date.now()), name, text, own }]);
-    state.decks = state.imported = state.lists = state.events = null;
+    state.decks = state.imported = state.lists = state.events = state.variants = null;
     return render();
   }
   if (t.dataset.renmeta) {
@@ -1621,7 +1830,7 @@ document.addEventListener('click', async e => {
     if (!name) return;
     store(KEY.meta, saved.map(x => (x.id === id ? { ...x, name } : x)));
     store(KEY.pins, pins().map(p => (p.id === 'imp:' + id ? { ...p, title: name } : p)));
-    state.decks = state.imported = state.lists = state.events = null;
+    state.decks = state.imported = state.lists = state.events = state.variants = null;
     return render();
   }
   if (t.dataset.pinimp) {
@@ -1639,7 +1848,7 @@ document.addEventListener('click', async e => {
     if (!m || !confirm(`„${m.name}“ löschen? Du kannst sie danach unter „Zuletzt gelöscht“ wiederherstellen.`)) return;
     store(KEY.trash, [{ ...m, deletedAt: Date.now() }, ...read(KEY.trash, [])].slice(0, 30));
     store(KEY.meta, saved.filter(d => d.id !== m.id));
-    state.decks = state.imported = state.lists = state.events = null; return render();
+    state.decks = state.imported = state.lists = state.events = state.variants = null; return render();
   }
   if (t.dataset.restoremeta) {
     const trash = read(KEY.trash, []), m = trash.find(d => d.id === t.dataset.restoremeta);
@@ -1648,7 +1857,7 @@ document.addEventListener('click', async e => {
       store(KEY.meta, [...read(KEY.meta, []).filter(d => d.id !== list.id), list]);
       store(KEY.trash, trash.filter(d => d.id !== list.id));
     }
-    state.decks = state.imported = state.lists = state.events = null; return render();
+    state.decks = state.imported = state.lists = state.events = state.variants = null; return render();
   }
   if (t.dataset.restorepin) {
     const p = pinOf(t.dataset.restorepin), id = p?.id.slice(4);
@@ -1656,7 +1865,7 @@ document.addEventListener('click', async e => {
     const trash = read(KEY.trash, []), orig = trash.find(d => d.id === id);
     if (orig) { const { deletedAt, ...list } = orig; store(KEY.meta, [...read(KEY.meta, []), list]); store(KEY.trash, trash.filter(d => d.id !== id)); }
     else if (p) store(KEY.meta, [...read(KEY.meta, []), { id, name: p.title, text: pinToText(p), own: false, legend: p.legendKey }]);
-    state.decks = state.imported = state.lists = state.events = null; return render();
+    state.decks = state.imported = state.lists = state.events = state.variants = null; return render();
   }
   if (t.id === 'dlBackup') {
     const data = { app: 'riftbound-collection', version: 1, savedAt: new Date().toISOString(),
@@ -1708,7 +1917,7 @@ document.addEventListener('change', e => {
   if (e.target.dataset?.legendfor) {
     const id = e.target.dataset.legendfor, legend = e.target.value || null;
     store(KEY.meta, read(KEY.meta, []).map(x => (x.id === id ? { ...x, legend } : x)));
-    state.decks = state.imported = state.lists = state.events = null;
+    state.decks = state.imported = state.lists = state.events = state.variants = null;
     // Angepinnte Fassung auf die neue Legende umstellen
     const old = pinOf('imp:' + id), d = importedById(id);
     if (old && d) store(KEY.pins, pins().map(p => (p.id === old.id ? snapshot(d, old.status, old) : p)));
@@ -1729,7 +1938,7 @@ document.addEventListener('change', e => {
         store(KEY.pins, [...pins(), ...addPins]);
         state.backupNotice = `Sicherung geladen: ${addLists.length} Liste(n) und ${addPins.length} angepinnte(s) Deck(s) hinzugefügt.`;
       } catch (err) { state.backupNotice = `Datei nicht lesbar: ${esc(err.message)}`; }
-      state.decks = state.imported = state.lists = state.events = null; render();
+      state.decks = state.imported = state.lists = state.events = state.variants = null; render();
     });
     return;
   }
